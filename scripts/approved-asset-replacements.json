@@ -1,17 +1,18 @@
 {
   "downloads/cv.pdf": {
-    "sha256": "d090cebf951faa9c701e6f5776262756eadff8e18f9c1cb574d976adad752365",
+    "sha256": "ea047469785de368f36be1866f3f89273786008d65f64aeca29ac2651f943bfc",
     "sourceCommit": "c461f13",
     "originalV6Sha256": "e7ea2a68b83049f8c2409007648910935c5220e2299df0fc3b8f8c1e3d7861b1",
-    "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file. On 12 December 2026 the user asked to point the CV MVP Bank link at the public demo, so it was refreshed again.",
+    "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file. On 12 December 2026 the user asked to point the CV MVP Bank link at the public demo, so it was refreshed again. On 12 December 2026 the user renamed the GitHub account to mohamed-walaa-zain and asked to update every link, so the PDF link targets were updated (visible text unchanged).",
     "liveSha256BeforeLinkUpdate": "bff5bf3cae63712df042e0801aea852fc94d5bf98d51dd55a955dd5a39ce7256",
-    "previousLiveSha256": "6577030cbd3a7bac5c326b652a32af28aecc1578ff5e8672e586a8f84ab8eb93"
+    "previousLiveSha256": "d090cebf951faa9c701e6f5776262756eadff8e18f9c1cb574d976adad752365"
   },
   "downloads/portfolio.pdf": {
-    "sha256": "03d1080c5ef14d40714960e4efda66792f0a9624a57ab009ce44d22ae6926722",
+    "sha256": "fb5be79fe768dfa5a994e14f8a4e3896b9b9b5435abaabe41d3a7367c20deb62",
     "sourceCommit": "69f12b8dbe61dbcc3a8cac19dbdcb4a5e132d596",
     "originalV6Sha256": "e790f0262ac74a77157809b12c8b3cde38fda0edcdd9868a7bb9cf47ee03bc0e",
-    "approval": "User selected the Live GitHub portfolio PDF on 24 October 2026. User approved current LinkedIn hyperlink-only update on 24 October 2026; rendered pages and text unchanged.",
-    "liveSha256BeforeLinkUpdate": "7f858b1f3ee85f71d2540713e8c15c110374f28bb7cfd47c4a8ecfc21be3935d"
+    "approval": "User selected the Live GitHub portfolio PDF on 24 October 2026. User approved current LinkedIn hyperlink-only update on 24 October 2026; rendered pages and text unchanged. On 12 December 2026 the user renamed the GitHub account to mohamed-walaa-zain and asked to update every link, so the PDF link targets were updated (visible text unchanged).",
+    "liveSha256BeforeLinkUpdate": "7f858b1f3ee85f71d2540713e8c15c110374f28bb7cfd47c4a8ecfc21be3935d",
+    "previousLiveSha256": "03d1080c5ef14d40714960e4efda66792f0a9624a57ab009ce44d22ae6926722"
   }
 }
