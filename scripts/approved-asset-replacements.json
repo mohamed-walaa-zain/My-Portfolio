@@ -1,11 +1,11 @@
 {
   "downloads/cv.pdf": {
-    "sha256": "6577030cbd3a7bac5c326b652a32af28aecc1578ff5e8672e586a8f84ab8eb93",
+    "sha256": "d090cebf951faa9c701e6f5776262756eadff8e18f9c1cb574d976adad752365",
     "sourceCommit": "c461f13",
     "originalV6Sha256": "e7ea2a68b83049f8c2409007648910935c5220e2299df0fc3b8f8c1e3d7861b1",
-    "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file.",
+    "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file. On 12 December 2026 the user asked to point the CV MVP Bank link at the public demo, so it was refreshed again.",
     "liveSha256BeforeLinkUpdate": "bff5bf3cae63712df042e0801aea852fc94d5bf98d51dd55a955dd5a39ce7256",
-    "previousLiveSha256": "ee196e16809035e66ea46ab1ce7b93db7fd79d438559d65836029657d6a79bdb"
+    "previousLiveSha256": "6577030cbd3a7bac5c326b652a32af28aecc1578ff5e8672e586a8f84ab8eb93"
   },
   "downloads/portfolio.pdf": {
     "sha256": "03d1080c5ef14d40714960e4efda66792f0a9624a57ab009ce44d22ae6926722",
