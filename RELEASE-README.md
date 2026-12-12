@@ -1,6 +1,6 @@
 # Version 6 public-release candidate — NOT PUBLISHED
 
-Final URL: https://midowalaa099-commits.github.io/My-Portfolio/
+Final URL: https://mohamed-walaa-zain.github.io/My-Portfolio/
 Base private v6 commit ca395c986eeff4769e5a10ce7df8b7873b465d7e plus accepted Phase 2 changes and release metadata/base-path fixes.
 
 Node >=22.19. npm ci; npm run prepare:pages; npm test; npm run check:site; npm run verify:preservation; npm run check:performance. docs/ contains the staged GitHub Pages payload. .nojekyll included. No .openai Site identity is included to prevent accidental deployment to the private Site.

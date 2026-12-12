@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {config} from '../src/config.js';
-const origin='https://midowalaa099-commits.github.io/My-Portfolio';
+const origin='https://mohamed-walaa-zain.github.io/My-Portfolio';
 assert.equal(config.siteUrl,origin);
 const expectedAlternates={en:origin+'/en/',ar:origin+'/ar/','x-default':origin+'/en/'};
 for(const lang of ['en','ar']){

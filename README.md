@@ -2,7 +2,7 @@
 
 My English and Arabic portfolio as a backend and web developer, with case studies and live demos of my projects.
 
-**Live site:** https://midowalaa099-commits.github.io/My-Portfolio/
+**Live site:** https://mohamed-walaa-zain.github.io/My-Portfolio/
 
 ## What's inside
 
