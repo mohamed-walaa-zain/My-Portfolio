@@ -259,6 +259,61 @@
         }
       },
       {
+        "id": "pharmaflow",
+        "name": "PharmaFlow",
+        "kind": "PHARMACY MANAGEMENT",
+        "description": "A pharmacy system for stock, sales and expiry dates, in Arabic and English.",
+        "tags": [
+          "NestJS",
+          "Next.js",
+          "PostgreSQL"
+        ],
+        "imageLabel": "PharmaFlow dashboard screenshot",
+        "alt": "PharmaFlow dashboard in the demo: today's sales, expiring and expired batches, a 14-day sales chart and top sellers, all with fictional data.",
+        "detail": "Stock is tracked in batches with expiry dates, and every sale takes from the batch that expires first. The public demo uses fictional data and resets every night.",
+        "facts": [
+          "60 automated tests (48 API, 12 frontend) passed on 12 Dec 2026.",
+          "The live demo opens with one click as Owner, Manager, Pharmacist or Cashier."
+        ],
+        "caseStudy": {
+          "role": "I built the API, the web app, the database rules, the tests and the deployment.",
+          "changes": [
+            "Tracked stock in batches and sold from the batch that expires first.",
+            "Built purchasing, a point of sale, returns with prorated refunds, and an expiry screen.",
+            "Separated 4 roles with permissions and kept each pharmacy's data apart.",
+            "Rotated sign-in tokens on every use and revoked the whole session when an old token was reused.",
+            "Added database checks so stock never goes negative and returns never exceed the sale."
+          ],
+          "results": [
+            "48 API tests and 12 frontend tests passed on 12 December 2026.",
+            "Deployed on Vercel with a PostgreSQL database; every push to main deploys.",
+            "Arabic (right-to-left) by default, with English one click away."
+          ],
+          "decisions": [
+            {
+              "title": "Sell the earliest expiry first",
+              "choice": "Stock lives in batches with expiry dates. Each sale takes from the batch that expires first.",
+              "tradeoff": "More records per product. Less stock expires on the shelf, and expired batches are easy to find."
+            },
+            {
+              "title": "Enforce stock rules in the database too",
+              "choice": "Database checks reject negative stock and over-returns, even if the code has a bug.",
+              "tradeoff": "A mistake fails loudly instead of quietly corrupting stock."
+            },
+            {
+              "title": "Make the demo safe to share",
+              "choice": "Visitors can use every screen, but can't change passwords, employees or roles. The data resets every night.",
+              "tradeoff": "A few admin actions are blocked in the demo, so one visitor can't lock out the rest."
+            }
+          ],
+          "limitations": [
+            "A personal project; no real pharmacy uses it yet.",
+            "The AI assistant is off in the public demo because no AI key is configured.",
+            "WhatsApp support is prepared in the code but not connected."
+          ]
+        }
+      },
+      {
         "id": "bank",
         "name": "MVP Bank",
         "kind": "SIMULATED BANKING",

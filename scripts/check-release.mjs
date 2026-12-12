@@ -14,7 +14,7 @@ for(const lang of ['en','ar']){
  assert(html.includes('og:image:width" content="1200"'));assert(html.includes('og:image:height" content="630"'));
  for(const m of html.matchAll(/(?:href|src|srcset)="(\/(?!\/)[^"]*)"/g))assert(m[1].startsWith('/My-Portfolio/'),'Escaped repository base: '+m[1]);
 }
-for(const file of ['index.html','legacy/index.html','learning/index.html','404.html',...['masr-security','mvp-bank','order-app','batman-cave-ideas'].map(x=>'work/'+x+'/index.html')]){
+for(const file of ['index.html','legacy/index.html','learning/index.html','404.html',...['masr-security','pharmaflow','mvp-bank','order-app','batman-cave-ideas'].map(x=>'work/'+x+'/index.html')]){
  const html=fs.readFileSync('dist/'+file,'utf8');assert.equal(html.includes('noindex, follow'),file!=='index.html');
 }
 const png=fs.readFileSync('public/images/og-placeholder.png');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
