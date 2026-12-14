@@ -323,8 +323,8 @@
           "Integer amounts",
           "Safe retries"
         ],
-        "imageLabel": "MVP Bank sign-in screenshot",
-        "alt": "MVP Bank sign-in screen with empty email and password fields and a simulated-money notice.",
+        "imageLabel": "MVP Bank dashboard screenshot",
+        "alt": "MVP Bank demo dashboard: a 27,849.50 EGP sample balance on an engraved account card, a demo-money notice with a recipient to try, and recent activity.",
         "detail": "This simulated application holds no real deposits. Amounts use integer minor units. Successful receipts are stored with customer-scoped request keys and checked on replay.",
         "facts": [
           "154 backend tests in the saved run on 17 Oct 2026; the historical suite has not been rerun here.",
