@@ -442,8 +442,8 @@
           "REST API",
           "Role permissions"
         ],
-        "imageLabel": "Order App sign-in screenshot",
-        "alt": "Order App sign-in screen with an example.com email address and masked password; no customer records are visible.",
+        "imageLabel": "Order App Discover screenshot",
+        "alt": "Order App demo Discover page: a search bar, open-now and sort filters, and sample restaurant cards with ratings, cuisines and delivery times.",
         "detail": "Customers order and track their own orders. Restaurant owners manage their restaurants, meals, and incoming orders. Admins review owner applications and oversee the platform.",
         "facts": [
           "Orders move through Pending, Preparing, On the way, and Delivered.",

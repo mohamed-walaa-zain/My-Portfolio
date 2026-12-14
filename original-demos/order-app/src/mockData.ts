@@ -19,7 +19,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
     ownerId: "u2",
     createdAt: "2024-01-15",
     imageUrl:
-      "https://images.unsplash.com/photo-1561339429-034b8a92e53d?w=800&h=500&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&h=500&fit=crop&auto=format",
     cuisine: "Syrian",
     rating: 4.8,
     deliveryTime: "25–35 min",
