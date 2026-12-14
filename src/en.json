@@ -328,7 +328,7 @@
         "detail": "This simulated application holds no real deposits. Amounts use integer minor units. Successful receipts are stored with customer-scoped request keys and checked on replay.",
         "facts": [
           "154 backend tests in the saved run on 17 Oct 2026; the historical suite has not been rerun here.",
-          "The public HTML demo opens without an account and uses fictional balances and recipients."
+          "The live demo opens straight into your own sample bank, with no sign-up. Balances are fictional, and each copy is removed after 24 hours."
         ],
         "caseStudy": {
           "role": "I built the project, its money rules, access rules, and request recovery. I wrote checks for the API and browser logic.",
