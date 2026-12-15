@@ -65,6 +65,12 @@ test('ordering validates restaurant membership and calculates totals from sample
 });
 test('portfolio links resolve to the original storefront or original standalone interfaces', () => {
   for (const project of Object.values(config.projects)) {
+    // MVP Bank and Order App link to their real deployments, with one link per demo role.
+    if (project.roles) {
+      assert.match(project.live, /^https:\/\/[a-z0-9-]+\.vercel\.app\/$/);
+      for (const url of Object.values(project.roles)) assert(url.startsWith(project.live + '?'), url);
+      continue;
+    }
     assert.match(project.live, /^\/My-Portfolio\/demos\/[^/]+\/$/);
     const html = fs.readFileSync('public/' + project.live.replace('/My-Portfolio/', '') + 'index.html', 'utf8');
     assert.match(html, /[Nn]o account required/);

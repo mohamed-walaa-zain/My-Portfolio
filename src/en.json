@@ -544,7 +544,9 @@
     ],
     "cancel": "Cancelled — only while pending",
     "fullCaseStudy": "Full case study (English)",
-    "publicDemo": "No account needed · fictional data"
+    "publicDemo": "No account needed · fictional data",
+    "openAs": "Open as:",
+    "roles": {"customer": "Customer", "owner": "Restaurant owner", "admin": "Admin"}
   },
   "demo": {
     "eyebrow": "ONE REQUEST. ONE CHANGE.",
