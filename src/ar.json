@@ -153,7 +153,9 @@
     ],
     "cancel": "ملغي — والطلب لسه معلّق بس",
     "fullCaseStudy": "Full case study (English)",
-    "publicDemo": "من غير حساب · بيانات وهمية"
+    "publicDemo": "من غير حساب · بيانات وهمية",
+    "openAs": "افتحه كـ:",
+    "roles": {"customer": "عميل", "owner": "صاحب مطعم", "admin": "أدمن"}
   },
   "demo": {
     "eyebrow": "طلب واحد. تغيير واحد.",
