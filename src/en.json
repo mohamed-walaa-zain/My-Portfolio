@@ -443,7 +443,7 @@
           "Role permissions"
         ],
         "imageLabel": "Order App Discover screenshot",
-        "alt": "Order App demo Discover page: a search bar, open-now and sort filters, and sample restaurant cards with ratings, cuisines and delivery times.",
+        "alt": "Order App demo Discover page: the question “What are you craving today?”, a restaurant search with open-now and sort filters, and a large illustrated bowl of koshari.",
         "detail": "Customers order and track their own orders. Restaurant owners manage their restaurants, meals, and incoming orders. Admins review owner applications and oversee the platform.",
         "facts": [
           "Orders move through Pending, Preparing, On the way, and Delivered.",
