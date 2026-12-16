@@ -2,7 +2,6 @@
 // the page is complete, readable and clickable without this file.
 import { createArm } from './arm.js';
 import { createLine } from './line.js';
-import { createPortrait } from './portrait.js';
 import { createSheet } from './sheet.js';
 
 const $ = (q, root = document) => root.querySelector(q);
@@ -142,28 +141,6 @@ export function start({ calm }) {
     if (line.id !== near.el.dataset.figure) { line.show(near.el.dataset.figure); wake(); }
   }
 
-  const draw = $('#draw-portrait');
-  if (draw) {
-    const frame = draw.closest('figure'), img = $('img', frame), canvas = $('canvas', frame);
-    const portrait = createPortrait(canvas, img);
-    draw.hidden = false;
-    let on = false;
-    const flip = async () => {
-      on = !on;
-      draw.setAttribute('aria-pressed', on);
-      draw.textContent = on ? draw.dataset.photo : draw.dataset.draw;
-      frame.classList.toggle('drawn', on);
-      if (!on) { portrait.stop(); return; }
-      await img.decode().catch(() => {});
-      portrait.start();
-      if (calm) portrait.step(0, true);
-      wake();
-    };
-    draw.addEventListener('click', flip);
-    $('.print', frame).addEventListener('click', flip);
-    jobs.push({ step: dt => portrait.step(dt), where: () => inView(canvas) ? portrait.where() : null });
-  }
-
   const paper = $('.sheet canvas');
   let sheet = null;
   if (paper) {
@@ -193,6 +170,20 @@ export function start({ calm }) {
       wake();
     }
   });
+
+  // The tallies are counted once, by the pen, when they first come into view
+  const tallies = $('.tallies');
+  if (tallies && !calm) {
+    tallies.classList.add('waiting');
+    new IntersectionObserver((seen, watcher) => {
+      if (!seen.some(s => s.isIntersecting)) return;
+      watcher.disconnect();
+      tallies.classList.replace('waiting', 'counting');
+      const first = $('.tally', tallies);
+      trace = { t: 0, d: 1.5, at: f => { const b = first.getBoundingClientRect(); return [side > 0 ? b.left + b.width * f : b.right - b.width * f, b.top + b.height * (.5 + .4 * Math.sin(f * 26)), 0]; } };
+      wake();
+    }, { threshold: .25 }).observe(tallies);
+  }
 
   /* ---- Attention: the pen goes where the visitor points, presses or tabs ---- */
   const targets = 'a, button:not(:disabled), summary';
@@ -241,7 +232,7 @@ export function start({ calm }) {
   document.addEventListener('pointermove', e => {
     mouse.x = e.clientX; mouse.y = e.clientY;
     mouse.on = e.pointerType === 'mouse';
-    mouse.zone = mouse.on ? e.target.closest?.('.signature, .print, .stage, .slot, .sheet canvas') : null;
+    mouse.zone = mouse.on ? e.target.closest?.('.signature, .stage, .slot, .sheet canvas') : null;
     mouse.moved = performance.now();
     if (look?.point && e.buttons) { look.point = [mouse.x, mouse.y]; look.until = performance.now() + 500; }
     if (!calm) { shine(mouse.x, mouse.y); wake(mouse.zone ? 1700 : 0); }
