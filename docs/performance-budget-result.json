@@ -10,42 +10,46 @@
     },
     "_comment": "Desktop transfer caps are regression limits just above current cold-load medians (EN 202.51 KB; AR 232.33 KB), not performance goals. Both desktop goals remain 200000 bytes; both mobile profiles enforce 200000 bytes. JavaScript enforces 90000 bytes gzip, with 50000 bytes retained as the goal in performance-goals.json."
   },
-  "conditions": "Conservative static cold-load estimate: compressed HTML/current copy, inline and linked CSS, entry static JS graph, both required fonts in Arabic, portrait and MASR responsive images at DPR 1, 1000-byte response allowance. Runtime Lighthouse separately measures actual transfers.",
+  "conditions": "Conservative static cold-load estimate: compressed HTML/current copy, inline and linked CSS, entry static JS graph, on-demand language and arm chunks, both required fonts in Arabic, portrait and MASR responsive images at DPR 1, 1000-byte response allowance. Runtime Lighthouse separately measures actual transfers.",
   "results": [
     {
       "lang": "en",
       "width": 375,
-      "initialJavaScriptGzip": 88772,
-      "cssGzip": 6028,
+      "initialJavaScriptGzip": 75774,
+      "deferredJavaScriptGzip": 29031,
+      "cssGzip": 4734,
       "selectedImageBytes": 19708,
-      "estimatedInitialTransferBytes": 158652,
+      "estimatedInitialTransferBytes": 178516,
       "failures": []
     },
     {
       "lang": "en",
       "width": 1440,
-      "initialJavaScriptGzip": 88772,
-      "cssGzip": 6028,
-      "selectedImageBytes": 44416,
-      "estimatedInitialTransferBytes": 203484,
+      "initialJavaScriptGzip": 75774,
+      "deferredJavaScriptGzip": 29031,
+      "cssGzip": 4734,
+      "selectedImageBytes": 31966,
+      "estimatedInitialTransferBytes": 198640,
       "failures": []
     },
     {
       "lang": "ar",
       "width": 375,
-      "initialJavaScriptGzip": 88772,
-      "cssGzip": 6028,
+      "initialJavaScriptGzip": 75774,
+      "deferredJavaScriptGzip": 19082,
+      "cssGzip": 4734,
       "selectedImageBytes": 19708,
-      "estimatedInitialTransferBytes": 188279,
+      "estimatedInitialTransferBytes": 182686,
       "failures": []
     },
     {
       "lang": "ar",
       "width": 1440,
-      "initialJavaScriptGzip": 88772,
-      "cssGzip": 6028,
-      "selectedImageBytes": 44416,
-      "estimatedInitialTransferBytes": 233111,
+      "initialJavaScriptGzip": 75774,
+      "deferredJavaScriptGzip": 19082,
+      "cssGzip": 4734,
+      "selectedImageBytes": 31966,
+      "estimatedInitialTransferBytes": 202810,
       "failures": []
     }
   ]
