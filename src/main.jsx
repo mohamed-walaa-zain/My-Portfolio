@@ -1,11 +1,22 @@
 import './fonts.css';
+import './style.css';
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
-import './style.css';
-import './identity.css';
-import './quality.css';
+
 const root = document.getElementById('root');
-const props = { initialLang: root.dataset.lang || 'en', page: root.dataset.page || 'home' };
-if (root.hasChildNodes()) hydrateRoot(root, <App {...props} />);
-else createRoot(root).render(<App {...props} />);
+const lang = root.dataset.lang || 'en', page = root.dataset.page || 'home';
+// Each page only needs its own language
+Promise.all(lang === 'ar'
+  ? [import('./ar.json'), import('./signature-ar.json')]
+  : [import('./en.json'), import('./signature-en.json')]).then(([t, signature]) => {
+  const app = <App lang={lang} page={page} t={t.default} signature={signature.default} />;
+  if (root.hasChildNodes()) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+});
+
+// The arm loads after the page is usable, and only adds to it
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const begin = () => import('./arm/stage.js').then(stage => stage.start({ calm }));
+const soon = () => (window.requestIdleCallback || (run => setTimeout(run, 1)))(begin, { timeout: 1500 });
+if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });

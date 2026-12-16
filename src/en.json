@@ -21,7 +21,6 @@
     "Contact"
   ],
   "hero": {
-    "eyebrow": "MOHAMED WALAA ZAIN / SOFTWARE ENGINEER",
     "title": "I build web apps that handle money and orders without surprises.",
     "projects": "See my projects",
     "demo": "Try the safe-retry demo",
@@ -44,14 +43,14 @@
         "note": "MASR, 4 Oct 2026"
       }
     ],
-    "photoCaption": "MOHAMED WALAA ZAIN / SOFTWARE ENGINEER",
     "nameLines": [
       "Mohamed",
       "Walaa Zain"
-    ]
+    ],
+    "draw": "Draw me in one line",
+    "photoBack": "Show the photo"
   },
   "projects": {
-    "eyebrow": "01 / SELECTED WORK",
     "title": "Projects, with the details.",
     "intro": "A client storefront, a simulated bank, an ordering API, and where I started.",
     "details": "Project details",
@@ -62,7 +61,7 @@
       {
         "id": "masr",
         "name": "MASR Security",
-        "kind": "CLIENT PROJECT",
+        "kind": "Client project",
         "description": "An Arabic and English store for security products, delivered to a client.",
         "tags": [
           "Laravel",
@@ -261,7 +260,7 @@
       {
         "id": "pharmaflow",
         "name": "PharmaFlow",
-        "kind": "PHARMACY MANAGEMENT",
+        "kind": "Pharmacy management",
         "description": "A pharmacy system for stock, sales and expiry dates, in Arabic and English.",
         "tags": [
           "NestJS",
@@ -316,7 +315,7 @@
       {
         "id": "bank",
         "name": "MVP Bank",
-        "kind": "SIMULATED BANKING",
+        "kind": "Simulated banking",
         "description": "A simulated bank built around exact amounts and safe retries.",
         "tags": [
           "Laravel",
@@ -435,7 +434,7 @@
       {
         "id": "order",
         "name": "Order App",
-        "kind": "FOOD-ORDERING API",
+        "kind": "Food-ordering API",
         "description": "A food-ordering API with customer, restaurant owner, and admin roles.",
         "tags": [
           "Laravel",
@@ -510,7 +509,7 @@
       {
         "id": "batman",
         "name": "Batman Cave Ideas",
-        "kind": "LEARNING ARCHIVE",
+        "kind": "Learning archive",
         "description": "An early Laravel learning archive for CRUD, authentication, validation, and testing.",
         "tags": [
           "Laravel",
@@ -546,10 +545,14 @@
     "fullCaseStudy": "Full case study (English)",
     "publicDemo": "No account needed · fictional data",
     "openAs": "Open as:",
-    "roles": {"customer": "Customer", "owner": "Restaurant owner", "admin": "Admin"}
+    "roles": {
+      "customer": "Customer",
+      "owner": "Restaurant owner",
+      "admin": "Admin"
+    }
   },
   "demo": {
-    "eyebrow": "ONE REQUEST. ONE CHANGE.",
+    "eyebrow": "One request. One change.",
     "title": "Try the safe-retry demo",
     "intro": "What happens when a request works, but the response never arrives?",
     "badge": "Local simulation · fictional money",
@@ -564,10 +567,10 @@
     "replayed": "Existing receipt found. No second debit. The balance stays the same.",
     "explanation": "EGP 1,000.00 = 100000 piastres. This walkthrough stores integer amounts and remembers the request key.",
     "amount": "EGP",
-    "unchanged": "Same key. Same receipt. No extra debit."
+    "unchanged": "Same key. Same receipt. No extra debit.",
+    "receipt": "Receipt"
   },
   "results": {
-    "eyebrow": "02 / VERIFIED RESULTS",
     "title": "Less waiting. Measured.",
     "intro": "MASR Security · Largest Contentful Paint (LCP)",
     "home": "Homepage",
@@ -576,10 +579,10 @@
     "after": "After",
     "seconds": "s",
     "note": "Mobile lab medians, 5 October 2026. Homepage: 3 runs before and 3 runs after. Shop: 2 successful runs before and 3 runs after.",
-    "caveat": "These saved lab conditions do not represent every visitor."
+    "caveat": "These saved lab conditions do not represent every visitor.",
+    "race": "Play both in real time"
   },
   "skills": {
-    "eyebrow": "03 / HOW I WORK",
     "title": "How I build and learn.",
     "groups": [
       {
@@ -644,10 +647,10 @@
     ],
     "location": "6th of October, Giza, Egypt",
     "learningSource": "Laracasts.com",
-    "coursework": "Coursework: Machine Learning, Deep Learning, Computer Vision, Data Structures & Algorithms, Databases"
+    "coursework": "Coursework: Machine Learning, Deep Learning, Computer Vision, Data Structures & Algorithms, Databases",
+    "armNote": "The arm on this page is a nod to that project."
   },
   "faq": {
-    "eyebrow": "04 / A FEW ANSWERS",
     "title": "Before we talk.",
     "items": [
       {
@@ -677,7 +680,6 @@
     ]
   },
   "contact": {
-    "eyebrow": "05 / NEXT CONVERSATION",
     "title": "Have a role or a project in mind?",
     "text": "Jobs and freelance work are welcome. Remote, hybrid, and on-site work are open for discussion.",
     "name": "Mohamed Walaa Zain"
@@ -699,5 +701,16 @@
     "returnHome": "Return home",
     "permissions": "Role boundaries",
     "diagram": "Source-based explanation"
+  },
+  "arm": {
+    "park": "Park the arm",
+    "wake": "Wake the arm"
+  },
+  "sheet": {
+    "title": "Take the pen.",
+    "text": "Draw one line and it grows into an eight-fold star. Nothing is saved or sent.",
+    "label": "Drawing sheet. Arrow keys move the pen, space puts it down or lifts it.",
+    "keys": "On a keyboard: arrows move the pen, space puts it down or lifts it.",
+    "clear": "Clear the sheet"
   }
 }

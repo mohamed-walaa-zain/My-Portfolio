@@ -1,4 +1,10 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
-export function render(initialLang, page = 'home') { return renderToString(<App initialLang={initialLang} page={page} />); }
+import en from './en.json';
+import ar from './ar.json';
+import signatureEn from './signature-en.json';
+import signatureAr from './signature-ar.json';
+export function render(lang, page = 'home') {
+  return renderToString(<App lang={lang} page={page} t={lang === 'ar' ? ar : en} signature={lang === 'ar' ? signatureAr : signatureEn} />);
+}
