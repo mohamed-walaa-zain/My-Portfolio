@@ -22,7 +22,7 @@
     "order-app/src/components/Toast.tsx": "a43c8a679c03d8ff511ce0de2b2216ed903995b49851c9243b80f5bfb1f28274",
     "order-app/src/index.css": "5ea9e8bccb42633173460accdeb5292db10ed374f8480d47b0722527b6f5d67c",
     "order-app/src/main.tsx": "6c2ddad066d2a90b04cf766465b454de0a9f031965311a3609c87f0e495c3383",
-    "order-app/src/mockData.ts": "47aaa9799e5fe059802863933cd853faf5a0bc2eb357ca4a3c6431a7c3a85674",
+    "order-app/src/mockData.ts": "c9eea04253bc18884691691b3a9a437c2ac3fd1a70e3847d26d8c2414c0a709c",
     "order-app/src/pages/AddressesPage.tsx": "76df6bc5d3460592bddba3efb3987c3603a87d92d5b48e13aa4746c9fa9f8f38",
     "order-app/src/pages/AdminDashboardPage.tsx": "aab7e9d6a29ad6113b87894c58becee5a55590fec7264beb49e3a3203f570836",
     "order-app/src/pages/AuthPage.tsx": "816ea344230f919b2f75ccf17f2b65127d1808754508024c58b523be6fdb3301",
