@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mohamed Walaa Zain — Software Engineer",
-    "description": "PHP, Laravel, SQL and JavaScript projects by Mohamed Walaa Zain. Explore a bilingual storefront, simulated banking and a food-ordering API."
+    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 872 automated tests, in English and Arabic."
   },
   "skip": "Skip to content",
   "menu": "Menu",
@@ -15,54 +15,54 @@
   "whatsapp": "WhatsApp",
   "nav": [
     "Projects",
-    "Results",
-    "Skills",
-    "FAQ",
+    "Proof",
+    "How I work",
+    "About",
     "Contact"
   ],
   "hero": {
     "title": "I build web apps that handle money and orders without surprises.",
     "projects": "See my projects",
     "demo": "Try the safe-retry demo",
-    "photo": "Portrait of Mohamed Walaa Zain seated at a desk beside a laptop.",
-    "availability": "Available",
+    "availability": "Available for jobs and freelance work",
     "proof": [
       {
+        "value": "872",
+        "text": "automated tests passing",
+        "note": "4 projects, all run on 16 Dec 2026",
+        "href": "#results"
+      },
+      {
         "value": "43%",
-        "text": "faster MASR homepage",
-        "note": "mobile lab median, 5 Oct 2026"
+        "text": "faster homepage for a client’s store",
+        "note": "3.161 s to 1.813 s, mobile lab test",
+        "href": "#speed"
       },
       {
-        "value": "154",
-        "text": "backend tests",
-        "note": "MVP Bank, saved run 17 Oct 2026"
-      },
-      {
-        "value": "205",
-        "text": "catalog rows cleaned",
-        "note": "MASR, 4 Oct 2026"
+        "value": "4",
+        "text": "live apps you can open now",
+        "note": "No account needed",
+        "href": "#projects"
       }
     ],
     "nameLines": [
       "Mohamed",
       "Walaa Zain"
-    ],
-    "draw": "Draw me in one line",
-    "photoBack": "Show the photo"
+    ]
   },
   "projects": {
-    "title": "Projects, with the details.",
-    "intro": "A client storefront, a simulated bank, an ordering API, and where I started.",
-    "details": "Project details",
+    "title": "Four systems you can open right now.",
+    "intro": "One store built for a client and three systems of my own. Every one is live, and all the code is public.",
+    "details": "The problem, and what I did",
     "live": "Visit storefront",
     "demo": "Try the live demo",
-    "source": "View source",
+    "source": "Read the code",
     "items": [
       {
         "id": "masr",
         "name": "MASR Security",
         "kind": "Client project",
-        "description": "An Arabic and English store for security products, delivered to a client.",
+        "description": "An Arabic and English online store for security products, built for a client.",
         "tags": [
           "Laravel",
           "E-commerce",
@@ -72,9 +72,8 @@
         "alt": "MASR storefront homepage with navigation, a security-products hero, and category cards.",
         "detail": "I developed the application independently from requirements provided by its manager. The store includes catalogs, carts, checkout, accounts, quote requests, and an admin panel.",
         "facts": [
-          "Server-side totals, transactions, and row locks coordinate orders and inventory.",
-          "Paymob integration verified in sandbox only. No live payment-volume claim.",
-          "Spreadsheet reconciliation and bulk catalog tools support daily administration."
+          "Paymob payments are integrated and tested in sandbox. They are not live yet.",
+          "Stock and orders change together, or not at all."
         ],
         "caseStudy": {
           "role": "I worked independently on development. I implemented requirements given by the manager.",
@@ -89,7 +88,8 @@
             "Homepage LCP: 3.161 to 1.813 seconds. About 43% faster.",
             "Shop LCP: 2.262 to 1.658 seconds. About 27% faster.",
             "Storefront CSS: about 52% smaller before compression.",
-            "Catalog: 205 rows reconciled, 107 unused products removed, 6 referenced components kept."
+            "Catalog: 205 rows reconciled, 107 unused products removed, 6 referenced components kept.",
+            "532 automated tests passed on 16 December 2026: 517 server tests with 4,196 checks, and 15 browser-logic tests."
           ],
           "decisions": [
             {
@@ -113,7 +113,8 @@
           ],
           "limitations": [
             "Mobile lab measurements: 5 October 2026. Conditions appear beside each result.",
-            "Paymob is integrated and verified in sandbox only. No payment-volume claim."
+            "Paymob is integrated and verified in sandbox only. No payment-volume claim.",
+            "4 more server tests were skipped on 16 December 2026 because they need a separate PostgreSQL database."
           ],
           "evidence": [
             {
@@ -243,19 +244,37 @@
               "before": "MVP Bank 49",
               "after": "MASR Security 15",
               "unit": "Passing JavaScript tests",
-              "context": "Local logic tests · 20 October 2026",
-              "detail": "All 49 MVP Bank frontend logic tests and all 15 MASR JavaScript tests passed during portfolio preparation. They cover exact money formatting, uncertain-request recovery, request-key reuse, stale-response protection, navigation, and admin catalog interactions. They are executable logic tests; they do not substitute for complete browser or production testing.",
-              "date": "2026-10-20",
+              "context": "Local logic tests · 16 December 2026",
+              "detail": "All 49 MVP Bank and all 15 MASR browser-logic tests passed on 16 December 2026. They cover exact money formatting, recovery after a lost response, reuse of request keys, navigation and catalog actions.",
+              "date": "2026-12-16",
               "changed": "I checked money display, request recovery, navigation, and catalog actions.",
               "explanation": "Automated checks for the JavaScript rules used by the screens.",
               "method": "Run the existing project JavaScript logic tests: MVP Bank 49, MASR 15.",
-              "limits": "All 49 MVP Bank and 15 MASR logic tests passed again on 20 October 2026. Logic checks do not replace a full browser or production test.",
+              "limits": "Logic checks do not replace a full browser or production test.",
               "beforeLabel": "MVP Bank",
               "afterLabel": "MASR Security"
             }
           ],
           "permissions": []
-        }
+        },
+        "stats": [
+          [
+            "532",
+            "tests"
+          ],
+          [
+            "43%",
+            "faster homepage"
+          ],
+          [
+            "205",
+            "catalog rows matched"
+          ]
+        ],
+        "story": [
+          "The store needed one catalog in two languages, kept in step with a spreadsheet, with prices that change in bulk.",
+          "I built the storefront, the checkout and the admin panel on my own, from the manager’s requirements. Price changes get a preview and an undo. Totals are worked out on the server, never in the browser."
+        ]
       },
       {
         "id": "pharmaflow",
@@ -271,8 +290,8 @@
         "alt": "PharmaFlow dashboard in the demo: today's sales, expiring and expired batches, a 14-day sales chart and top sellers, all with fictional data.",
         "detail": "Stock is tracked in batches with expiry dates, and every sale takes from the batch that expires first. The public demo uses fictional data and resets every night.",
         "facts": [
-          "60 automated tests (48 API, 12 frontend) passed on 12 Dec 2026.",
-          "The live demo opens with one click as Owner, Manager, Pharmacist or Cashier."
+          "The demo opens in one click as Owner, Manager, Pharmacist or Cashier, and resets every night.",
+          "A personal project. No real pharmacy uses it yet."
         ],
         "caseStudy": {
           "role": "I built the API, the web app, the database rules, the tests and the deployment.",
@@ -284,7 +303,7 @@
             "Added database checks so stock never goes negative and returns never exceed the sale."
           ],
           "results": [
-            "48 API tests and 12 frontend tests passed on 12 December 2026.",
+            "48 API tests and 12 frontend tests passed on 16 December 2026, and they run automatically on every change.",
             "Deployed on Vercel with a PostgreSQL database; every push to main deploys.",
             "Arabic (right-to-left) by default, with English one click away."
           ],
@@ -310,13 +329,27 @@
             "The AI assistant is off in the public demo because no AI key is configured.",
             "WhatsApp support is prepared in the code but not connected."
           ]
-        }
+        },
+        "stats": [
+          [
+            "60",
+            "tests, run on every change"
+          ],
+          [
+            "4",
+            "staff roles"
+          ]
+        ],
+        "story": [
+          "Medicine expires. A pharmacy loses money when the older box stays on the shelf.",
+          "Every sale takes from the batch that expires first. The database itself refuses negative stock and refunds larger than the sale, even if the code has a bug."
+        ]
       },
       {
         "id": "bank",
         "name": "MVP Bank",
         "kind": "Simulated banking",
-        "description": "A simulated bank built around exact amounts and safe retries.",
+        "description": "A simulated bank where a repeated payment never charges twice.",
         "tags": [
           "Laravel",
           "Integer amounts",
@@ -326,8 +359,8 @@
         "alt": "MVP Bank demo dashboard: a 27,849.50 EGP sample balance on an engraved account card, a demo-money notice with a recipient to try, and recent activity.",
         "detail": "This simulated application holds no real deposits. Amounts use integer minor units. Successful receipts are stored with customer-scoped request keys and checked on replay.",
         "facts": [
-          "154 backend tests in the saved run on 17 Oct 2026; the historical suite has not been rerun here.",
-          "The live demo opens straight into your own sample bank, with no sign-up. Balances are fictional, and each copy is removed after 24 hours."
+          "A simulation. It holds no real deposits.",
+          "The demo opens your own sample bank, removed after 24 hours."
         ],
         "caseStudy": {
           "role": "I built the project, its money rules, access rules, and request recovery. I wrote checks for the API and browser logic.",
@@ -339,10 +372,10 @@
             "Kept uncertain requests available for recovery after a lost response or reload."
           ],
           "results": [
-            "154 backend tests and 615 assertions in saved verification.",
+            "160 server tests with 673 checks passed on MySQL on 16 December 2026.",
             "7 concurrency and locking scenarios in the saved audit.",
             "17 documented API operations.",
-            "49 frontend tests passed again on 20 October 2026."
+            "49 browser-logic tests passed on 16 December 2026."
           ],
           "decisions": [
             {
@@ -366,27 +399,26 @@
           ],
           "limitations": [
             "This is a simulated bank. It does not hold real deposits.",
-            "The hosted demo keeps its existing access protection.",
-            "Backend counts are historical. They were not rerun for this portfolio."
+            "On PostgreSQL, 159 of the 160 server tests pass. The failing one shows that a malformed transaction reference returns a server error instead of “not found”."
           ],
           "evidence": [
             {
               "id": "bank-tests",
-              "value": "154",
+              "value": "160",
               "label": "Banking rules checked",
-              "before": "615 assertions",
+              "before": "673 checks",
               "after": "7 concurrency / locking tests",
-              "unit": "Historical automated verification",
-              "context": "MVP Bank · backend verification recorded 17 October 2026",
-              "detail": "The project README records 154 tests and 615 assertions passing on PostgreSQL and MySQL on 17 October 2026. The 28 September audit also records seven real MySQL concurrency and lock-behavior tests. These include overlapping withdrawals, duplicate retries, opposing transfers, account opening, and freeze visibility. The backend suite was not rerun for this portfolio; these figures describe saved verification.",
-              "date": "2026-10-17",
+              "unit": "Passing server tests",
+              "context": "MVP Bank · run on 16 December 2026",
+              "detail": "All 160 server tests and 673 checks passed on MySQL on 16 December 2026, from the public code. They include overlapping withdrawals, duplicate retries, opposing transfers, account opening and freezing.",
+              "date": "2026-12-16",
               "changed": "I checked money rules, access rules, and overlapping requests.",
               "explanation": "Individual checks inside automated tests.",
-              "method": "Saved README verification on PostgreSQL and MySQL. A 28 September audit records seven concurrency and locking cases.",
-              "limits": "Historical verification from 17 October 2026. The backend suite was not rerun for this portfolio.",
+              "method": "Clone the public repository, create an empty MySQL database and run the PHPUnit suite.",
+              "limits": "On PostgreSQL 159 of 160 pass. A 28 September 2026 audit recorded the seven concurrency and locking cases.",
               "beforeLabel": "Individual checks",
               "afterLabel": "Overlapping requests",
-              "summary": "Saved tests check how money changes."
+              "summary": "Tests check how money changes."
             },
             {
               "id": "bank-api",
@@ -412,13 +444,13 @@
               "before": "MVP Bank 49",
               "after": "MASR Security 15",
               "unit": "Passing JavaScript tests",
-              "context": "Local logic tests · 20 October 2026",
-              "detail": "All 49 MVP Bank frontend logic tests and all 15 MASR JavaScript tests passed during portfolio preparation. They cover exact money formatting, uncertain-request recovery, request-key reuse, stale-response protection, navigation, and admin catalog interactions. They are executable logic tests; they do not substitute for complete browser or production testing.",
-              "date": "2026-10-20",
+              "context": "Local logic tests · 16 December 2026",
+              "detail": "All 49 MVP Bank and all 15 MASR browser-logic tests passed on 16 December 2026. They cover exact money formatting, recovery after a lost response, reuse of request keys, navigation and catalog actions.",
+              "date": "2026-12-16",
               "changed": "I checked money display, request recovery, navigation, and catalog actions.",
               "explanation": "Automated checks for the JavaScript rules used by the screens.",
               "method": "Run the existing project JavaScript logic tests: MVP Bank 49, MASR 15.",
-              "limits": "All 49 MVP Bank and 15 MASR logic tests passed again on 20 October 2026. Logic checks do not replace a full browser or production test.",
+              "limits": "Logic checks do not replace a full browser or production test.",
               "beforeLabel": "MVP Bank",
               "afterLabel": "MASR Security"
             }
@@ -429,13 +461,27 @@
             "imageAlt": "Source-based diagram of the MVP Bank request flow.",
             "imageCaption": "Source-based explanation. This is a diagram, not a screenshot."
           }
-        }
+        },
+        "stats": [
+          [
+            "209",
+            "tests"
+          ],
+          [
+            "17",
+            "documented API operations"
+          ]
+        ],
+        "story": [
+          "A connection drops halfway through a payment. Did the money move? Press again and you might pay twice.",
+          "Each request carries a key. Repeat it and you get the first receipt back, not a second charge. Amounts are whole piastres, so nothing is lost to rounding."
+        ]
       },
       {
         "id": "order",
         "name": "Order App",
         "kind": "Food-ordering API",
-        "description": "A food-ordering API with customer, restaurant owner, and admin roles.",
+        "description": "Food ordering for customers, restaurants and admins, with live delivery tracking.",
         "tags": [
           "Laravel",
           "REST API",
@@ -445,8 +491,8 @@
         "alt": "Order App demo Discover page: the question “What are you craving today?”, a restaurant search with open-now and sort filters, and a large illustrated bowl of koshari.",
         "detail": "Customers order and track their own orders. Restaurant owners manage their restaurants, meals, and incoming orders. Admins review owner applications and oversee the platform.",
         "facts": [
-          "Orders move through Pending, Preparing, On the way, and Delivered.",
-          "An order can be Cancelled only while pending."
+          "Customers can cancel only while the order is pending.",
+          "Only the restaurant’s owner can update a live delivery."
         ],
         "caseStudy": {
           "role": "I built the API, access rules, owner applications, order flow, and scoped delivery tracking.",
@@ -459,7 +505,8 @@
           "results": [
             "3 roles with explicit ownership rules.",
             "5 order statuses with controlled changes.",
-            "Delivery updates require the right owner, state, and permission."
+            "Delivery updates require the right owner, state, and permission.",
+            "71 automated tests passed on 16 December 2026: 69 server tests with 163 checks, and 2 frontend tests."
           ],
           "decisions": [
             {
@@ -504,7 +551,25 @@
             "imageAlt": "Source-based diagram of Order App roles and order flow.",
             "imageCaption": "Source-based explanation. This is a diagram, not a screenshot."
           }
-        }
+        },
+        "stats": [
+          [
+            "71",
+            "tests"
+          ],
+          [
+            "3",
+            "roles"
+          ],
+          [
+            "5",
+            "order states"
+          ]
+        ],
+        "story": [
+          "Customers, restaurant owners and admins share one system, and none of them should see what belongs to another.",
+          "Every action checks two things: who you are, and whether the record is yours. The server decides which step an order can take next."
+        ]
       },
       {
         "id": "batman",
@@ -549,6 +614,29 @@
       "customer": "Customer",
       "owner": "Restaurant owner",
       "admin": "Admin"
+    },
+    "more": {
+      "title": "Also built",
+      "live": "Open it",
+      "items": [
+        {
+          "name": "JobTrack",
+          "text": "Keeps a job search in order: applications, interviews and follow-ups. No sign-up, and the data stays in your browser.",
+          "live": "https://mohamed-walaa-zain.github.io/JobTrack/",
+          "source": "https://github.com/mohamed-walaa-zain/JobTrack"
+        },
+        {
+          "name": "Video Editor",
+          "text": "Cuts a video inside the browser. The file never leaves your device.",
+          "source": "https://github.com/mohamed-walaa-zain/Video-Editor"
+        },
+        {
+          "name": "Batman Cave Ideas",
+          "text": "My first Laravel app. I keep it public to show where I started.",
+          "live": "/My-Portfolio/demos/batman-cave-ideas/",
+          "source": "https://github.com/mohamed-walaa-zain/Batman-Cave-ideas"
+        }
+      ]
     }
   },
   "demo": {
@@ -571,8 +659,8 @@
     "receipt": "Receipt"
   },
   "results": {
-    "title": "Less waiting. Measured.",
-    "intro": "MASR Security · Largest Contentful Paint (LCP)",
+    "title": "872 tests. One mark for each.",
+    "intro": "A test is a small program that tries to catch my code making a mistake. I ran all of these on 16 December 2026, from the public code.",
     "home": "Homepage",
     "shop": "Shop",
     "before": "Before",
@@ -580,17 +668,48 @@
     "seconds": "s",
     "note": "Mobile lab medians, 5 October 2026. Homepage: 3 runs before and 3 runs after. Shop: 2 successful runs before and 3 runs after.",
     "caveat": "These saved lab conditions do not represent every visitor.",
-    "race": "Play both in real time"
+    "race": "Play both in real time",
+    "unit": "tests",
+    "check": "See the tests",
+    "tallies": [
+      {
+        "name": "MASR Security",
+        "count": 532,
+        "text": "Prices, checkout totals, payment messages, imports and who can do what.",
+        "href": "https://github.com/mohamed-walaa-zain/Masr-Security/tree/main/tests"
+      },
+      {
+        "name": "MVP Bank",
+        "count": 209,
+        "text": "Repeated payments, two withdrawals at the same moment, frozen accounts.",
+        "href": "https://github.com/mohamed-walaa-zain/mvp-bank/tree/main/tests"
+      },
+      {
+        "name": "Order App",
+        "count": 71,
+        "text": "Who owns each record, and which step an order can take next.",
+        "href": "https://github.com/mohamed-walaa-zain/Order-App/tree/main/tests"
+      },
+      {
+        "name": "PharmaFlow",
+        "count": 60,
+        "text": "Expiry dates, refunds, staff roles and sign-in.",
+        "href": "https://github.com/mohamed-walaa-zain/pharmaflow/tree/main/apps/api/test"
+      }
+    ],
+    "method": "MASR Security skips 4 more tests that need a special database. MVP Bank was run on MySQL; on PostgreSQL 1 of its 160 server tests fails, and I know why.",
+    "speed": "Less waiting, in real time.",
+    "speedIntro": "MASR Security on a phone: how long until the main content appears."
   },
   "skills": {
-    "title": "How I build and learn.",
+    "title": "The person behind it.",
     "groups": [
       {
         "title": "Programming and frameworks",
         "items": [
           "PHP / Python / JavaScript / TypeScript",
           "SQL / HTML & CSS",
-          "Laravel / Node.js / Express.js / Prisma"
+          "Laravel / NestJS / Next.js / Node.js / Express.js / Prisma"
         ]
       },
       {
@@ -623,28 +742,8 @@
     "university": "Kafrelsheikh University · 2023",
     "study": "Self-directed courses",
     "bio": "Software engineer with 3+ years of hands-on web development. Since June 2026, I’ve worked as a paid, part-time freelance Laravel developer for MASR Security. Earlier freelance work included websites for an accessories company and Al Rakb Travel. My 2023 graduation project was a Python robot arm using computer vision.",
-    "opportunities": "Jobs and freelance work are welcome. Remote, hybrid, and on-site work are open for discussion.",
     "aboutAlt": "Mohamed Walaa Zain standing by the waterfront at night.",
-    "capabilities": "Tools and practices",
-    "howTitle": "How I work",
-    "how": [
-      {
-        "title": "Understand the need",
-        "text": "MASR: turn the manager’s requirements into clear shop and catalog tasks."
-      },
-      {
-        "title": "Build clear rules",
-        "text": "Order App: check both the role and the owner of each record."
-      },
-      {
-        "title": "Test the hard cases",
-        "text": "MVP Bank: repeat a request and overlap two withdrawals."
-      },
-      {
-        "title": "Measure the change",
-        "text": "MASR: compare page loading before and after, with dates and test limits."
-      }
-    ],
+    "capabilities": "What I work with",
     "location": "6th of October, Giza, Egypt",
     "learningSource": "Laracasts.com",
     "coursework": "Coursework: Machine Learning, Deep Learning, Computer Vision, Data Structures & Algorithms, Databases",
@@ -655,39 +754,46 @@
     "items": [
       {
         "question": "Do you work remotely?",
-        "answer": "Remote, hybrid, and on-site arrangements are open for discussion. Employment and freelance enquiries are welcome."
+        "answer": "Yes. Hybrid and on-site work are open for discussion too, for jobs and for freelance projects."
       },
       {
         "question": "What do you build best?",
-        "answer": "Web applications with PHP, Laravel, SQL, and JavaScript, with a focus on permissions, data integrity, and clear workflows."
-      },
-      {
-        "question": "How long does a small project take?",
-        "answer": ""
+        "answer": "Web apps where mistakes cost money: stores, payments, stock and orders. Mostly PHP, Laravel, SQL and JavaScript, and NestJS when TypeScript fits better."
       },
       {
         "question": "Do you test your code?",
-        "answer": "Yes. My work includes PHPUnit, Pest, and frontend logic tests. MVP Bank has 154 backend tests in the saved run from 17 October 2026."
+        "answer": "Yes. 872 automated tests across the four main projects, all run on 16 December 2026. You can read them on GitHub."
       },
       {
         "question": "Can you work with an Arabic and English site?",
-        "answer": "Yes. MASR Security is an Arabic and English storefront that I developed independently from the manager’s requirements."
+        "answer": "Yes. MASR Security, PharmaFlow and this website all work in both, with Arabic laid out from right to left."
       },
       {
         "question": "How do we start?",
-        "answer": "Email me to discuss the project or role. Remote, hybrid, and on-site arrangements are open for discussion."
+        "answer": "Email me what you need, who will use it and when you need it. That is enough for a first conversation."
       }
     ]
   },
   "contact": {
-    "title": "Have a role or a project in mind?",
-    "text": "Jobs and freelance work are welcome. Remote, hybrid, and on-site work are open for discussion.",
-    "name": "Mohamed Walaa Zain"
+    "title": "Tell me what must not go wrong.",
+    "text": "Hiring, or have something to build? Pick one and your email starts with the right questions.",
+    "name": "Mohamed Walaa Zain",
+    "job": "I have a job",
+    "project": "I have a project",
+    "copy": "Copy my email",
+    "copied": "Copied",
+    "jobMail": [
+      "A role for you",
+      "Hi Mohamed,\n\nCompany:\nRole:\nMain technologies:\nRemote, hybrid or on-site:\n\n"
+    ],
+    "projectMail": [
+      "A project for you",
+      "Hi Mohamed,\n\nWhat I need:\nWho will use it:\nWhat must not go wrong:\nWhen I need it:\n\n"
+    ]
   },
   "footer": "Software Engineer",
   "back": "Back to top",
   "portfolio": "Download portfolio PDF",
-  "legacy": "Previous portfolio",
   "caseStudy": {
     "back": "Back to projects",
     "role": "My role",
@@ -712,5 +818,69 @@
     "label": "Drawing sheet. Arrow keys move the pen, space puts it down or lifts it.",
     "keys": "On a keyboard: arrows move the pen, space puts it down or lifts it.",
     "clear": "Clear the sheet"
+  },
+  "work": {
+    "title": "Built to be changed.",
+    "intro": "Software is never finished, so I make the next change safe. Each step links to a real example.",
+    "steps": [
+      {
+        "title": "Agree on the rules first",
+        "text": "Before code, I write what must always be true. “A repeated request never charges twice.”",
+        "proof": "Business rules, MVP Bank",
+        "href": "https://github.com/mohamed-walaa-zain/mvp-bank/blob/main/docs/business-rules.md"
+      },
+      {
+        "title": "Test the hard cases",
+        "text": "Two withdrawals at once. A dropped connection. A refund larger than the sale.",
+        "proof": "Simultaneous-withdrawal tests",
+        "href": "https://github.com/mohamed-walaa-zain/mvp-bank/blob/main/tests/Feature/Banking/ConcurrentOperationsTest.php"
+      },
+      {
+        "title": "Check every change automatically",
+        "text": "A change that breaks a test is caught before it reaches anyone.",
+        "proof": "PharmaFlow’s automatic checks",
+        "href": "https://github.com/mohamed-walaa-zain/pharmaflow/blob/main/.github/workflows/ci.yml"
+      },
+      {
+        "title": "Leave it easy to take over",
+        "text": "Each project explains how it is built and how to run it, so the next developer isn’t stuck with me.",
+        "proof": "Architecture notes, MASR",
+        "href": "https://github.com/mohamed-walaa-zain/Masr-Security/blob/main/docs/architecture.md"
+      }
+    ],
+    "logTitle": "Latest updates",
+    "logLink": "See the change",
+    "log": [
+      {
+        "date": "2026-12-16",
+        "name": "Order App",
+        "text": "Customers can follow a delivery while it is on the way.",
+        "href": "https://github.com/mohamed-walaa-zain/Order-App/pull/1"
+      },
+      {
+        "date": "2026-12-16",
+        "name": "This portfolio",
+        "text": "Redesigned from scratch around one line and a robot arm.",
+        "href": "https://github.com/mohamed-walaa-zain/My-Portfolio/pull/3"
+      },
+      {
+        "date": "2026-12-14",
+        "name": "MVP Bank",
+        "text": "Anyone can open their own sample bank, with no sign-up.",
+        "href": "https://github.com/mohamed-walaa-zain/mvp-bank/pull/3"
+      },
+      {
+        "date": "2026-12-13",
+        "name": "PharmaFlow",
+        "text": "New look for every screen, with a quick jump between them.",
+        "href": "https://github.com/mohamed-walaa-zain/pharmaflow/pull/2"
+      },
+      {
+        "date": "2026-12-11",
+        "name": "MASR Security",
+        "text": "Prices and new products can come straight from an Excel file.",
+        "href": "https://github.com/mohamed-walaa-zain/Masr-Security/pull/4"
+      }
+    ]
   }
 }
