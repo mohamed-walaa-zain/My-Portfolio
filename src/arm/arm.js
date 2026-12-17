@@ -41,19 +41,19 @@ void main() {
   vec3 R = reflect(-V, N);
   float key = max(dot(N, L), 0.);
   float sky = .5 + .5 * dot(N, normalize(vec3(0., -.5, 1.)));
-  vec3 col = tint * (mix(vec3(.62, .61, .76), vec3(1., 1., 1.04), sky) * .7 + vec3(1., .985, .96) * key * .42);
+  vec3 col = tint * (mix(vec3(.58, .69, .73), vec3(1., 1.02, 1.03), sky) * .7 + vec3(1., .985, .96) * key * .42);
   // two softboxes, as in a product photograph
   float box = smoothstep(.62, .74, dot(R, L)) * .5 + smoothstep(.93, .97, dot(R, normalize(vec3(-.65, -.2, .7)))) * .35;
   float edge = pow(1. - clamp(dot(N, V), .12, 1.), 3.);
-  col += box * gloss + edge * mix(vec3(.2, .16, .42), vec3(.86, .34, .42), .5 + .5 * N.y) * .35 * gloss;
+  col += box * gloss + edge * mix(vec3(.06, .3, .36), vec3(.86, .62, .3), .5 + .5 * N.y) * .35 * gloss;
   if (night > .5) {
-    // At night the room is dim and violet, and the pen itself is the lamp
+    // At night the room is dim and green-blue, and the pen itself is the lamp
     vec3 to = lamp - vP;
     float d = length(to), near = 1. / (1. + d * d / 26000.);
-    col = tint * (mix(vec3(.06, .055, .15), vec3(.2, .19, .38), sky) + vec3(.3, .29, .46) * key * .5);
-    col += box * gloss * vec3(.3, .29, .5) + edge * vec3(.5, .42, .95) * .4 * gloss;
-    col += (tint + .12) * vec3(1., .66, .34) * near * (max(dot(N, to / d), 0.) * 2.1 + .3);
-    col += vec3(1., .84, .58) * smoothstep(26., 2., d);
+    col = tint * (mix(vec3(.03, .08, .1), vec3(.12, .27, .31), sky) + vec3(.24, .38, .4) * key * .5);
+    col += box * gloss * vec3(.24, .38, .4) + edge * vec3(.25, .75, .85) * .4 * gloss;
+    col += (tint + .12) * vec3(1., .72, .36) * near * (max(dot(N, to / d), 0.) * 2.1 + .3);
+    col += vec3(1., .88, .6) * smoothstep(26., 2., d);
   }
   gl_FragColor = vec4(col, 1.);
 }`;
@@ -75,15 +75,15 @@ void main() {
   float high = far.x > 0. ? far.y / far.x : 0.;
   float a = mix(near.x * .34, far.x * .17, smoothstep(.03, .5, high));
   if (night > .5) {
-    // Warm light on the page around the pen; a little of the blue gives way, or gold would turn brown
+    // Warm light on the page around the pen; the green-blue below gives way, or gold would turn olive
     float d = length(vec3(vec2(uv.x, 1. - uv.y) / px - lamp.xy, lamp.z + 6.));
-    vec3 glow = vec3(1., .6, .24) * (.36 / (1. + d * d / 2600.) + .1 * exp(-d * d / 90000.)) * smoothstep(620., 60., d);
+    vec3 glow = vec3(1., .57, .24) * (.36 / (1. + d * d / 2600.) + .1 * exp(-d * d / 90000.)) * smoothstep(620., 60., d);
     glow += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255. * step(.002, glow.r);
     a *= .85 * smoothstep(0., 240., d);
-    gl_FragColor = vec4(max(glow, 0.) * (1. - a), max(a, glow.r * .75));
+    gl_FragColor = vec4(max(glow, 0.) * (1. - a), max(a, glow.r * .95));
     return;
   }
-  gl_FragColor = vec4(vec3(.1, .09, .32) * a, a);
+  gl_FragColor = vec4(vec3(.02, .17, .21) * a, a);
 }`;
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -92,7 +92,7 @@ const len = a => Math.hypot(...a);
 const unit = a => { const l = len(a) || 1; return a.map(x => x / l); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-const SHELL = [.97, .97, 1], INK = [.12, .1, .36], METAL = [.95, .72, .5], SHEEN = [.86, .2, .34];
+const SHELL = [.96, .99, .98], INK = [.03, .2, .25], METAL = [.95, .72, .38], SHEEN = [.1, .66, .64];
 
 export function createArm(side) {
   const canvas = document.createElement('canvas');

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const films = { dark: '#100e2e', light: '#e3e4ea' };
+const films = { dark: '#05222b', light: '#e2eae9' };
 
 // Dark is the default and needs no attribute; the head script restores a saved light choice before the first paint.
 export default function Theme({ t }) {
@@ -20,7 +20,7 @@ export default function Theme({ t }) {
     const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     html.classList.add('theming');
     const change = document.startViewTransition(apply);
-    change.ready.then(() => html.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    change.ready.then(() => html.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] }, { duration: 500, easing: 'cubic-bezier(.77,0,.175,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
     change.finished.finally(() => html.classList.remove('theming'));
   };
   return <button className="theme" type="button" onClick={flip} aria-label={light ? t.theme.dark : t.theme.light}>
