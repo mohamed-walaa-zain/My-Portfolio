@@ -19,7 +19,7 @@
       "deferredJavaScriptGzip": 30557,
       "cssGzip": 6114,
       "selectedImageBytes": 11842,
-      "estimatedInitialTransferBytes": 167043,
+      "estimatedInitialTransferBytes": 167196,
       "failures": []
     },
     {
@@ -29,7 +29,7 @@
       "deferredJavaScriptGzip": 30557,
       "cssGzip": 6114,
       "selectedImageBytes": 31966,
-      "estimatedInitialTransferBytes": 187167,
+      "estimatedInitialTransferBytes": 187320,
       "failures": []
     },
     {
@@ -39,7 +39,7 @@
       "deferredJavaScriptGzip": 21073,
       "cssGzip": 6114,
       "selectedImageBytes": 11842,
-      "estimatedInitialTransferBytes": 172019,
+      "estimatedInitialTransferBytes": 172172,
       "failures": []
     },
     {
@@ -49,7 +49,7 @@
       "deferredJavaScriptGzip": 21073,
       "cssGzip": 6114,
       "selectedImageBytes": 31966,
-      "estimatedInitialTransferBytes": 192143,
+      "estimatedInitialTransferBytes": 192296,
       "failures": []
     }
   ]

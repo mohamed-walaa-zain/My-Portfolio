@@ -39,7 +39,7 @@ The logo is the same idea in three letters: M, W and Z written as one line throu
 
 - `src/logo.js`: the shape, used by the header, the opening and `npm run draw:logo`, which writes the tab icon and `public/images/mwz-logo-dark.svg` and `mwz-logo-light.svg`
 - `src/style.css` (top): every colour of both themes. Dark is the default for everyone: the ink becomes the page, the line turns to gold and the pen becomes the only lamp in the room. The switch in the header remembers a visitor's choice, and printing always uses light.
-- `src/intro.js`: on arrival the arm writes the logo, the line is pulled tight and the page opens along it. It plays once per visit and on reload; any key, click, touch or scroll skips it. It is not shown with reduced motion or to visitors following a link to a section.
+- `src/intro.js`: on arrival the arm writes the logo, the line is pulled tight and the page opens along it. It plays whenever someone arrives or reloads, but not while they move around inside the site or follow a link to a section; any key, click, touch or scroll skips it. With reduced motion the finished logo only fades in and out.
 
 `tests/theme.test.js` checks text contrast in both themes.
 
