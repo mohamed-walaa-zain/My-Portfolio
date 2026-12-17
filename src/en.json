@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mohamed Walaa Zain — Software Engineer",
-    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 872 automated tests, in English and Arabic."
+    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 873 automated tests, in English and Arabic."
   },
   "skip": "Skip to content",
   "menu": "Menu",
@@ -27,9 +27,9 @@
     "availability": "Available for jobs and freelance work",
     "proof": [
       {
-        "value": "872",
+        "value": "873",
         "text": "automated tests passing",
-        "note": "4 projects, all run on 16 Dec 2026",
+        "note": "4 projects, run 16–17 Dec 2026",
         "href": "#results"
       },
       {
@@ -372,7 +372,7 @@
             "Kept uncertain requests available for recovery after a lost response or reload."
           ],
           "results": [
-            "160 server tests with 673 checks passed on MySQL on 16 December 2026.",
+            "161 server tests with 692 checks passed on both MySQL and PostgreSQL on 17 December 2026.",
             "7 concurrency and locking scenarios in the saved audit.",
             "17 documented API operations.",
             "49 browser-logic tests passed on 16 December 2026."
@@ -398,24 +398,23 @@
             }
           ],
           "limitations": [
-            "This is a simulated bank. It does not hold real deposits.",
-            "On PostgreSQL, 159 of the 160 server tests pass. The failing one shows that a malformed transaction reference returns a server error instead of “not found”."
+            "This is a simulated bank. It does not hold real deposits."
           ],
           "evidence": [
             {
               "id": "bank-tests",
-              "value": "160",
+              "value": "161",
               "label": "Banking rules checked",
-              "before": "673 checks",
+              "before": "692 checks",
               "after": "7 concurrency / locking tests",
               "unit": "Passing server tests",
-              "context": "MVP Bank · run on 16 December 2026",
-              "detail": "All 160 server tests and 673 checks passed on MySQL on 16 December 2026, from the public code. They include overlapping withdrawals, duplicate retries, opposing transfers, account opening and freezing.",
+              "context": "MVP Bank · run on 17 December 2026",
+              "detail": "All 161 server tests and 692 checks passed on MySQL and on PostgreSQL on 17 December 2026, from the public code. They include overlapping withdrawals, duplicate retries, opposing transfers, account opening and freezing.",
               "date": "2026-12-16",
               "changed": "I checked money rules, access rules, and overlapping requests.",
               "explanation": "Individual checks inside automated tests.",
-              "method": "Clone the public repository, create an empty MySQL database and run the PHPUnit suite.",
-              "limits": "On PostgreSQL 159 of 160 pass. A 28 September 2026 audit recorded the seven concurrency and locking cases.",
+              "method": "GitHub runs the PHPUnit suite on an empty MySQL database, then on an empty PostgreSQL one.",
+              "limits": "A 28 September 2026 audit recorded the seven concurrency and locking cases.",
               "beforeLabel": "Individual checks",
               "afterLabel": "Overlapping requests",
               "summary": "Tests check how money changes."
@@ -464,7 +463,7 @@
         },
         "stats": [
           [
-            "209",
+            "210",
             "tests"
           ],
           [
@@ -659,8 +658,8 @@
     "receipt": "Receipt"
   },
   "results": {
-    "title": "872 tests. One mark for each.",
-    "intro": "A test is a small program that tries to catch my code making a mistake. I ran all of these on 16 December 2026, from the public code.",
+    "title": "873 tests. One mark for each.",
+    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran on 16 and 17 December 2026, from the public code, and GitHub runs them again on every change.",
     "home": "Homepage",
     "shop": "Shop",
     "before": "Before",
@@ -680,7 +679,7 @@
       },
       {
         "name": "MVP Bank",
-        "count": 209,
+        "count": 210,
         "text": "Repeated payments, two withdrawals at the same moment, frozen accounts.",
         "href": "https://github.com/mohamed-walaa-zain/mvp-bank/tree/main/tests"
       },
@@ -697,7 +696,7 @@
         "href": "https://github.com/mohamed-walaa-zain/pharmaflow/tree/main/apps/api/test"
       }
     ],
-    "method": "MASR Security skips 4 more tests that need a special database. MVP Bank was run on MySQL; on PostgreSQL 1 of its 160 server tests fails, and I know why.",
+    "method": "MASR Security skips 4 more tests that need a special database. MVP Bank passes on both MySQL and PostgreSQL.",
     "speed": "Less waiting, in real time.",
     "speedIntro": "MASR Security on a phone: how long until the main content appears."
   },
@@ -762,7 +761,7 @@
       },
       {
         "question": "Do you test your code?",
-        "answer": "Yes. 872 automated tests across the four main projects, all run on 16 December 2026. You can read them on GitHub."
+        "answer": "Yes. 873 automated tests across the four main projects, run on 16 and 17 December 2026, and again on every change. You can read them on GitHub."
       },
       {
         "question": "Can you work with an Arabic and English site?",
@@ -838,8 +837,8 @@
       {
         "title": "Check every change automatically",
         "text": "A change that breaks a test is caught before it reaches anyone.",
-        "proof": "PharmaFlow’s automatic checks",
-        "href": "https://github.com/mohamed-walaa-zain/pharmaflow/blob/main/.github/workflows/ci.yml"
+        "proof": "MVP Bank’s automatic checks",
+        "href": "https://github.com/mohamed-walaa-zain/mvp-bank/blob/main/.github/workflows/ci.yml"
       },
       {
         "title": "Leave it easy to take over",
@@ -851,6 +850,12 @@
     "logTitle": "Latest updates",
     "logLink": "See the change",
     "log": [
+      {
+        "date": "2026-12-17",
+        "name": "MVP Bank",
+        "text": "A wrong link now says “not found” instead of failing, and every change is tested automatically.",
+        "href": "https://github.com/mohamed-walaa-zain/mvp-bank/pull/6"
+      },
       {
         "date": "2026-12-16",
         "name": "Order App",

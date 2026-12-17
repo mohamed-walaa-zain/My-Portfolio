@@ -13,12 +13,12 @@ My English and Arabic portfolio as a backend and web developer, with case studie
 
 ## Where the numbers come from
 
-The 872 tests were run on 16 December 2026 from the public code of each project:
+The 873 tests ran on 16 December 2026 (PharmaFlow) and 17 December 2026 (the other three) from the public code of each project. Each repository also runs its own on every change:
 
 | Project | Server tests | Browser or frontend tests | Total |
 |---|---|---|---|
 | MASR Security | 517 (4 more skipped: they need a separate PostgreSQL database) | 15 | 532 |
-| MVP Bank | 160 on MySQL (159 of 160 on PostgreSQL) | 49 | 209 |
+| MVP Bank | 161, on MySQL and on PostgreSQL | 49 | 210 |
 | Order App | 69 | 2 | 71 |
 | PharmaFlow | 48 | 12 | 60 |
 
