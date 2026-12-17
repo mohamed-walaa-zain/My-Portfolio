@@ -413,6 +413,7 @@
     "notFound": "This page is not here.",
     "returnHome": "Return home"
   },
+  "theme": {"light": "التبديل إلى الوضع الفاتح", "dark": "التبديل إلى الوضع الداكن"},
   "arm": {
     "park": "اركن الذراع",
     "wake": "شغّل الذراع"

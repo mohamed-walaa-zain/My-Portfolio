@@ -1,1 +1,2 @@
-export default "<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 64\"><rect width=\"80\" height=\"48\" rx=\"12\" fill=\"#0b1019\"/><g transform=\"translate(8,10)\" color=\"#f6f5f1\"><path d=\"M3 34V8l10 13L23 8v26M29 8l5 26 6-17 6 17 5-26M53 8h9L53 34h9\" fill=\"none\" stroke=\"#f3f0e8\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><circle cx=\"61\" cy=\"39\" r=\"2\" fill=\"#5c8dff\"/></g></svg>";
+import { box, drawing, line, nib } from './logo.js';
+export default `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">${drawing(line, nib, ['var(--l0)', 'var(--l1)', 'var(--l2)', 'var(--l3)'], 'mwz')}</svg>`;

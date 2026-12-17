@@ -1,7 +1,7 @@
 // Connects the arm, the line and the page. Everything here is an enhancement:
 // the page is complete, readable and clickable without this file.
 import { createArm } from './arm.js';
-import { createLine } from './line.js';
+import { createLine, tint } from './line.js';
 import { createSheet } from './sheet.js';
 
 const $ = (q, root = document) => root.querySelector(q);
@@ -14,6 +14,8 @@ export function start({ calm }) {
   const side = html.dir === 'rtl' ? -1 : 1;
   const wide = matchMedia('(min-width: 1000px)');
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, on: false, zone: null };
+  const night = () => html.dataset.theme !== 'light';
+  tint();
   let light = [.6, .8], scrolled = scrollY, running = false, last = 0, awake = 0;
   const wake = (ms = 0) => {
     awake = Math.max(awake, performance.now() + ms);
@@ -31,6 +33,7 @@ export function start({ calm }) {
     if (!arm) return;
     document.body.append(arm.canvas);
     arm.resize();
+    arm.night = night();
     tip = { x: side > 0 ? innerWidth + 160 : -160, y: innerHeight * .4, z: 120, vx: 0, vy: 0, vz: 0 };
   }
   mount();
@@ -48,6 +51,13 @@ export function start({ calm }) {
 
   /* ---- Things the pen can be busy with. Each gives a position, or null when it is done ---- */
   const jobs = [];
+
+  // The opening (src/intro.js) says where the pen should be, and starts writing once it has arrived
+  const opening = window.intro;
+  if (opening) {
+    const job = { step() { if (held === job && lock === 1) opening.go = true; return window.intro === opening; }, where: () => opening.at };
+    jobs.push(job);
+  }
 
   const signature = $('.signature');
   const name = signature && (() => {
@@ -94,7 +104,8 @@ export function start({ calm }) {
   })();
   if (name) {
     clearTimeout(window.inkFallback);
-    if (calm || scrollY > innerHeight) name.finish(); else name.begin();
+    const write = () => { if (calm || scrollY > innerHeight) name.finish(); else { name.begin(); wake(); } };
+    if (opening) opening.done = write; else write();
     signature.addEventListener('click', () => { if (!calm && !name.active) { name.begin(); wake(); } });
     jobs.push(name);
   }
@@ -264,7 +275,7 @@ export function start({ calm }) {
     let target = null, speed = 13, exact = null;
     const seen = attention(now);
     const job = jobs.find(j => j.where && j.where());
-    if (seen && !(name?.active)) { target = seen; speed = 20; }
+    if (seen && !name?.active && !window.intro) { target = seen; speed = 20; }
     else if (job) { target = job.where(); exact = job; speed = 16; }
     else if (mouse.zone && (sheet?.holding || now - mouse.moved < 1600)) { target = [mouse.x, mouse.y, sheet?.holding ? 0 : 20]; speed = sheet?.holding ? 45 : 17; }
     const parked = !target;
@@ -291,6 +302,8 @@ export function start({ calm }) {
     if (paint) arm.draw([tip.x, tip.y, tip.z], base);
     return !still || !!exact;
   }
+
+  addEventListener('themechange', () => { tint(); if (arm) arm.night = night(); line?.refresh(); sheet?.redraw(); wake(300); });
 
   let queued = 0;
   addEventListener('resize', () => {

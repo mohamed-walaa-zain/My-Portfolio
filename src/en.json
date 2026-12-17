@@ -807,6 +807,7 @@
     "permissions": "Role boundaries",
     "diagram": "Source-based explanation"
   },
+  "theme": {"light": "Switch to light mode", "dark": "Switch to dark mode"},
   "arm": {
     "park": "Park the arm",
     "wake": "Wake the arm"
