@@ -18,6 +18,7 @@ test('text stays readable in the dark and in the light theme', () => {
 });
 test('the page colour in the head and the switch matches the stylesheet', () => {
   assert(fs.readFileSync('index.html', 'utf8').includes(`name="theme-color" content="${night.film}"`));
+  assert(fs.readFileSync('index.html', 'utf8').includes(`.content="${day.film}"`));
   assert(fs.readFileSync('src/Theme.jsx', 'utf8').includes(`{ dark: '${night.film}', light: '${day.film}' }`));
 });
 test('the logo is one line whose strokes all fill the same way and stay in the frame', () => {

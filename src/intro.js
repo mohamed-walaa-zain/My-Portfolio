@@ -1,14 +1,16 @@
 // The opening: the pen joins eleven dots into the logo, the line is pulled tight across the screen, and the page opens along it.
 // Built into the home pages as an inline script, so it starts with the first paint and waits for nothing but the pen (briefly).
-// It plays once per visit and on reload. Any key, click, touch or scroll skips it.
+// It plays whenever someone arrives or reloads, but not while they move around inside the site. Any key, click, touch or scroll skips it.
 import { kind, line, nib, stroke } from './logo.js';
 
 const html = document.documentElement;
 const clamp = v => Math.min(1, Math.max(0, v)), smooth = v => v * v * (3 - 2 * v);
-let seen = false;
-try { seen = sessionStorage.getItem('mwz-intro'); } catch { /* Storage may be unavailable. */ }
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const how = performance.getEntriesByType('navigation')[0]?.type;
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && how !== 'back_forward' && (!seen || how === 'reload')) play();
+// The site's root address only forwards here, so coming from it counts as arriving
+const root = new URL('..', location.href).href, from = document.referrer.split('?')[0];
+const inside = from.startsWith(root) && from !== root;
+if (!location.hash && how !== 'back_forward' && (!inside || how === 'reload')) play();
 
 function play() {
   const WRITE = 1.35, HOLD = .4, PULL = .5, PATIENCE = 1.1;
@@ -32,6 +34,12 @@ function play() {
   function frame(now) {
     if (over) return;
     start ||= now;
+    if (calm) { // nothing moves: the finished logo fades in, stays a moment and fades out
+      const s = (now - start) / 1000;
+      if (s > 1.7) return open();
+      canvas.style.opacity = clamp(s / .3); cover.style.opacity = clamp((1.7 - s) / .3);
+      wrote = now - WRITE * 1000;
+    }
     if (!wrote && (intro.go || now - start > PATIENCE * 1000)) wrote = now;
     const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
@@ -73,7 +81,6 @@ function play() {
     over = true;
     intro.at = null;
     for (const type of skips) removeEventListener(type, skip, true);
-    try { sessionStorage.setItem('mwz-intro', '1'); } catch { /* Storage may be unavailable. */ }
     cover.classList.add('open');
     html.classList.remove('intro');
     window.intro = null;
@@ -81,7 +88,14 @@ function play() {
     setTimeout(() => cover.remove(), 1000);
   }
   const skips = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
-  const skip = () => open();
+  const skip = event => {
+    open();
+    if (event.type !== 'pointerdown') return;
+    // The tap that skips must not also press the link hidden underneath
+    const swallow = e => { e.preventDefault(); e.stopPropagation(); };
+    addEventListener('click', swallow, { capture: true, once: true });
+    setTimeout(() => removeEventListener('click', swallow, true), 600);
+  };
   for (const type of skips) addEventListener(type, skip, { capture: true, passive: true });
   requestAnimationFrame(frame);
 }
