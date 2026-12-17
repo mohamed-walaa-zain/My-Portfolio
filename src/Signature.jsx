@@ -7,7 +7,7 @@ export default function Signature({ data }) {
   return <svg className="signature" viewBox={data.box.join(' ')} width={width} height={height} aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="4800" y2="900">
-        {[[0, '#1d1a5b'], [.34, '#1d1a5b'], [.43, '#542078'], [.49, '#cb2a4e'], [.52, '#ec9454'], [.55, '#cb2a4e'], [.62, '#542078'], [.71, '#1d1a5b'], [1, '#1d1a5b']].map(([at, color]) => <stop key={at} offset={at} stopColor={color} />)}
+        {[[0, 0], [.34, 0], [.43, 1], [.49, 2], [.52, 3], [.55, 2], [.62, 1], [.71, 0], [1, 0]].map(([at, shade]) => <stop key={at} offset={at} stopColor={`var(--s${shade})`} />)}
       </linearGradient>
       <mask id="pen" className="pen" maskUnits="userSpaceOnUse" x={x} y={y} width={width} height={height}>
         {data.pen.map(([size, d], i) => <path key={i} d={d} strokeWidth={size} pathLength="1" />)}

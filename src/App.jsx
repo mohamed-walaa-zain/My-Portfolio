@@ -8,6 +8,7 @@ import Faq from './Faq.jsx';
 import Contact from './Contact.jsx';
 import Signature from './Signature.jsx';
 import Sheet from './Sheet.jsx';
+import Theme from './Theme.jsx';
 import { config } from './config.js';
 import CaseStudy from './CaseStudy.jsx';
 const anchors = ['projects', 'results', 'work-notes', 'skills', 'contact'];
@@ -26,8 +27,10 @@ export default function App({ lang, page, t, signature }) {
         </a>
         <nav aria-label={t.menu} id="mobile-menu" className={menu ? 'navigation open' : 'navigation'}>
           {anchors.map((id, index) => <a key={id} href={(page === 'home' ? '' : '/My-Portfolio/en/') + '#' + id} onClick={() => setMenu(false)}>{t.nav[index]}</a>)}
+          <a className="menu-email" href={'mailto:' + config.email}>{t.email}</a>
         </nav>
         <div className="nav-actions">
+          <Theme t={t} />
           <a className="language" href={lang === 'en' ? '/My-Portfolio/ar/' + (page === 'home' ? '' : '#projects') : '/My-Portfolio/en/'} aria-label={t.language + ' — ' + t.languageLabel} lang={lang === 'en' ? 'ar' : 'en'}>{t.language}</a>
           <a className="button compact" href={'mailto:' + config.email}>{t.email}</a>
           <button className="menu-button" aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? t.close : t.menu} onClick={() => setMenu(!menu)}>{menu ? t.close : t.menu}</button>

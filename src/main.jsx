@@ -19,4 +19,5 @@ Promise.all(lang === 'ar'
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const begin = () => import('./arm/stage.js').then(stage => stage.start({ calm }));
 const soon = () => (window.requestIdleCallback || (run => setTimeout(run, 1)))(begin, { timeout: 1500 });
-if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
+if (window.intro) begin(); // the arm writes the logo
+else if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });

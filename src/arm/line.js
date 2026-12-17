@@ -4,12 +4,16 @@ import { figure, POINTS } from './figures.js';
 const ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const SHADES = 7;
-// Ink that shows a red-gold sheen where the light catches it
-export const shades = Array.from({ length: SHADES }, (_, i) => {
-  const t = i / (SHADES - 1), stops = [[29, 26, 91], [84, 32, 120], [203, 42, 78], [236, 148, 84]];
-  const f = t * 3, k = Math.min(2, f | 0), u = f - k;
-  return `rgb(${stops[k].map((c, j) => Math.round(c + (stops[k + 1][j] - c) * u))})`;
-});
+// A line that shows a sheen where the light catches it, in the colours of the current theme (--s0 to --s3)
+export let shades = [];
+export function tint() {
+  const css = getComputedStyle(document.documentElement);
+  const stops = [0, 1, 2, 3].map(i => css.getPropertyValue('--s' + i).trim().match(/[0-9a-f]{2}/gi).map(c => parseInt(c, 16)));
+  shades = Array.from({ length: SHADES }, (_, i) => {
+    const f = i / (SHADES - 1) * 3, k = Math.min(2, f | 0), u = f - k;
+    return `rgb(${stops[k].map((c, j) => Math.round(c + (stops[k + 1][j] - c) * u))})`;
+  });
+}
 export const sheen = (dx, dy, lx, ly) => {
   const d = Math.abs(dx * ly - dy * lx) / (Math.hypot(dx, dy) || 1);
   return (clamp((d - .55) / .45, 0, 1) ** 2 * (SHADES - 1) + .5) | 0;
@@ -102,5 +106,5 @@ export function createLine(canvas, calm) {
     if (box.bottom < 0 || box.top > innerHeight) return null;
     return [box.left + W / 2 + now[i] * scale, box.top + H / 2 + now[i + 1] * scale, 0];
   }
-  return { canvas, resize, show, blank, pluck, step, where, get id() { return id; }, set light(v) { light = v; dirty = true; } };
+  return { canvas, resize, show, blank, pluck, step, where, get id() { return id; }, set light(v) { light = v; dirty = true; }, refresh() { dirty = true; } };
 }

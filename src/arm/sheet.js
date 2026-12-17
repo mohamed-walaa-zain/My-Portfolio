@@ -86,5 +86,5 @@ export function createSheet(canvas) {
     const b = canvas.getBoundingClientRect();
     return [b.left + W / 2 + p[0] * unit, b.top + H / 2 + p[1] * unit, cursor.shown && !cursor.down ? 16 : 0];
   }
-  return { resize, invite, step, where, clear() { lines = []; demo = { t: 1 }; cursor.down = false; redraw(); }, set light(v) { light = v; }, get holding() { return holding; } };
+  return { resize, redraw, invite, step, where, clear() { lines = []; demo = { t: 1 }; cursor.down = false; redraw(); }, set light(v) { light = v; }, get holding() { return holding; } };
 }

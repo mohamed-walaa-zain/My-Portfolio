@@ -9,6 +9,7 @@ const template = await fs.readFile('dist/index.html', 'utf8');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const origin = config.siteUrl;
 const languageLinks = `<link rel="alternate" hreflang="en" href="${origin}/en/"/><link rel="alternate" hreflang="ar" href="${origin}/ar/"/><link rel="alternate" hreflang="x-default" href="${origin}/en/"/>`;
+const opening = /<script id="intro-code">[\s\S]*?<\/script>/;
 async function writePage(file, lang, page = 'home', noindex = false) {
   const t = lang === 'ar' ? ar : en;
   const project = getProjects(en).find(p => p.id === page);
@@ -24,7 +25,10 @@ async function writePage(file, lang, page = 'home', noindex = false) {
     .replace(/(<meta property="og:description" content=")[^"]*/, '$1' + esc(description))
     .replace(/(<meta property="og:image" content=")[^"]*/, '$1' + new URL(config.ogImage, origin).href)
     .replace('<div id="root"></div>', `<div id="root" data-lang="${lang}" data-page="${page}">${markup}</div>`)
+    .replace(/<link rel="preload" href="([^"]*)latin([^"]*)"[^>]*>/, (tag, a, b) => lang === 'ar' ? tag + tag.replace(a + 'latin' + b, a + 'arabic' + b) : tag)
     .replace('</head>', newTags + '</head>');
+  // Only the home pages have an opening
+  if (page !== 'home') html = html.replace(opening, '');
   const target = path.join('dist', file);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, html);
@@ -37,7 +41,7 @@ await writePage('ar/index.html', 'ar');
 const englishPath = new URL(origin).pathname.replace(/\/$/, '') + '/en/';
 const rootRedirect = `<meta http-equiv="refresh" content="0;url=${englishPath}"/><script>location.replace(${JSON.stringify(englishPath)}+location.search+location.hash)</script>`;
 const rootHtml = await fs.readFile('dist/index.html', 'utf8');
-await fs.writeFile('dist/index.html', rootHtml.replace(/<script>try\{const q=new URLSearchParams[\s\S]*?<\/script>/, rootRedirect));
+await fs.writeFile('dist/index.html', rootHtml.replace(/<script>try\{const q=new URLSearchParams[\s\S]*?<\/script>/, rootRedirect).replace(opening, ''));
 
 for (const p of getProjects(en)) await writePage(`work/${p.slug}/index.html`, 'en', p.id, true);
 await writePage('learning/index.html', 'en', 'batman', true);

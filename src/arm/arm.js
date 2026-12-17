@@ -29,9 +29,9 @@ void main() {
 }`;
 const PART_FS = `
 precision highp float;
-uniform vec3 tint;
+uniform vec3 tint, lamp;
 uniform vec2 view;
-uniform float depth, shadow, gloss;
+uniform float depth, shadow, gloss, night;
 varying vec3 vN, vP;
 void main() {
   if (shadow > .5) { gl_FragColor = vec4(clamp(vP.z / 420., 0., 1.), 0., 0., 1.); return; }
@@ -46,12 +46,21 @@ void main() {
   float box = smoothstep(.62, .74, dot(R, L)) * .5 + smoothstep(.93, .97, dot(R, normalize(vec3(-.65, -.2, .7)))) * .35;
   float edge = pow(1. - clamp(dot(N, V), .12, 1.), 3.);
   col += box * gloss + edge * mix(vec3(.2, .16, .42), vec3(.86, .34, .42), .5 + .5 * N.y) * .35 * gloss;
+  if (night > .5) {
+    // At night the room is dim and violet, and the pen itself is the lamp
+    vec3 to = lamp - vP;
+    float d = length(to), near = 1. / (1. + d * d / 26000.);
+    col = tint * (mix(vec3(.06, .055, .15), vec3(.2, .19, .38), sky) + vec3(.3, .29, .46) * key * .5);
+    col += box * gloss * vec3(.3, .29, .5) + edge * vec3(.5, .42, .95) * .4 * gloss;
+    col += (tint + .12) * vec3(1., .66, .34) * near * (max(dot(N, to / d), 0.) * 2.1 + .3);
+    col += vec3(1., .84, .58) * smoothstep(26., 2., d);
+  }
   gl_FragColor = vec4(col, 1.);
 }`;
 const SHADE_VS = `attribute vec4 p; varying vec2 uv; void main() { uv = p.xy * .5 + .5; gl_Position = vec4(p.xy, .99, 1.); }`;
 const SHADE_FS = `
 precision highp float;
-uniform sampler2D map; uniform vec2 px; varying vec2 uv;
+uniform sampler2D map; uniform vec2 px; uniform vec3 lamp; uniform float night; varying vec2 uv;
 vec2 ring(float radius) {
   vec2 sum = vec2(0.);
   for (int i = 0; i < 16; i++) {
@@ -65,6 +74,15 @@ void main() {
   vec2 far = ring(30.), near = ring(5.);
   float high = far.x > 0. ? far.y / far.x : 0.;
   float a = mix(near.x * .34, far.x * .17, smoothstep(.03, .5, high));
+  if (night > .5) {
+    // Warm light on the page around the pen; a little of the blue gives way, or gold would turn brown
+    float d = length(vec3(vec2(uv.x, 1. - uv.y) / px - lamp.xy, lamp.z + 6.));
+    vec3 glow = vec3(1., .6, .24) * (.36 / (1. + d * d / 2600.) + .1 * exp(-d * d / 90000.)) * smoothstep(620., 60., d);
+    glow += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255. * step(.002, glow.r);
+    a *= .85 * smoothstep(0., 240., d);
+    gl_FragColor = vec4(max(glow, 0.) * (1. - a), max(a, glow.r * .75));
+    return;
+  }
   gl_FragColor = vec4(vec3(.1, .09, .32) * a, a);
 }`;
 
@@ -124,7 +142,7 @@ export function createArm(side) {
   for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
-  let W = 0, H = 0, size = 1, depth = 2000, dead = false;
+  let W = 0, H = 0, size = 1, depth = 2000, dead = false, night = false;
   function resize() {
     // The layer is sized by CSS (100lvh), so a phone's collapsing toolbar does not resize it
     W = canvas.clientWidth; H = canvas.clientHeight;
@@ -187,6 +205,8 @@ export function createArm(side) {
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.uniform2f(u.view, W, H);
     gl.uniform1f(u.depth, depth);
+    gl.uniform1f(u.night, +night);
+    gl.uniform3f(u.lamp, tip[0], tip[1], tip[2] + 4);
     const all = shadow => {
       gl.uniform1f(u.shadow, shadow);
       for (const q of parts) {
@@ -209,6 +229,8 @@ export function createArm(side) {
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.uniform2f(shade.u.px, 1 / W, 1 / H);
+    gl.uniform1f(shade.u.night, +night);
+    gl.uniform3f(shade.u.lamp, ...tip);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, tube);
@@ -217,5 +239,5 @@ export function createArm(side) {
     all(0);
   }
   const clear = () => { if (!dead) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); } };
-  return { canvas, resize, draw, clear, get width() { return W; }, get height() { return H; }, get size() { return size; } };
+  return { canvas, resize, draw, clear, set night(v) { night = v; }, get width() { return W; }, get height() { return H; }, get size() { return size; } };
 }

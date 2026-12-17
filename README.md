@@ -33,6 +33,16 @@ My 2023 graduation project was a Python robot arm with computer vision. Here a 3
 - `src/arm/stage.js`: connects them to the page
 - `scripts/trace-signature.py`: turns the names into pen strokes; `npm run draw:lines` and `npm run fonts:subset` regenerate the still drawings and fonts
 
+### The logo, dark mode and the opening
+
+The logo is the same idea in three letters: M, W and Z written as one line through eleven points with a broad, slanted nib. Going down you see the front of the ribbon, going up its back.
+
+- `src/logo.js`: the shape, used by the header, the opening and `npm run draw:logo`, which writes the tab icon and `public/images/mwz-logo-dark.svg` and `mwz-logo-light.svg`
+- `src/style.css` (top): every colour of both themes. Dark is the default for everyone: the ink becomes the page, the line turns to gold and the pen becomes the only lamp in the room. The switch in the header remembers a visitor's choice, and printing always uses light.
+- `src/intro.js`: on arrival the arm writes the logo, the line is pulled tight and the page opens along it. It plays once per visit and on reload; any key, click, touch or scroll skips it. It is not shown with reduced motion or to visitors following a link to a section.
+
+`tests/theme.test.js` checks text contrast in both themes.
+
 It is all optional: without JavaScript, without WebGL, or with reduced motion the page is complete and readable.
 
 ## Built with
