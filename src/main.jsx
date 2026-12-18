@@ -17,7 +17,15 @@ Promise.all(lang === 'ar'
 
 // The arm loads after the page is usable, and only adds to it
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const begin = () => import('./arm/stage.js').then(stage => stage.start({ calm }));
+// If the arm fails at any point, show everything it was holding back for the pen
+const plain = error => {
+  console.warn(error);
+  document.documentElement.classList.remove('inking', 'living');
+  document.querySelector('.tallies')?.classList.remove('waiting');
+  document.querySelectorAll('.arm-layer, canvas.line').forEach(el => el.remove());
+  document.getElementById('arm-toggle').hidden = true;
+};
+const begin = () => import('./arm/stage.js').then(stage => stage.start({ calm, plain })).catch(plain);
 const soon = () => (window.requestIdleCallback || (run => setTimeout(run, 1)))(begin, { timeout: 1500 });
 if (window.intro) begin(); // the arm writes the logo
 else if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });

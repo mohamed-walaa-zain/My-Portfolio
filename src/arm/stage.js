@@ -9,7 +9,7 @@ const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const inView = (el, part = 0) => { const b = el.getBoundingClientRect(); return b.bottom > innerHeight * part && b.top < innerHeight * (1 - part); };
 
-export function start({ calm }) {
+export function start({ calm, plain }) {
   const html = document.documentElement;
   const side = html.dir === 'rtl' ? -1 : 1;
   const wide = matchMedia('(min-width: 1000px)');
@@ -264,9 +264,11 @@ export function start({ calm }) {
     const dt = clamp((now - last) / 1000, .001, .3);
     last = now;
     let busy = now < awake;
-    for (const job of jobs) if (job.step(dt)) busy = true;
-    const steps = Math.ceil(dt / .02);
-    for (let i = 1; arm && i <= steps; i++) if (moveArm(dt / steps, now, i === steps)) busy = true;
+    try {
+      for (const job of jobs) if (job.step(dt)) busy = true;
+      const steps = Math.ceil(dt / .02);
+      for (let i = 1; arm && i <= steps; i++) if (moveArm(dt / steps, now, i === steps)) busy = true;
+    } catch (error) { running = true; plain(error); return; } // stays "running", so nothing wakes the loop again
     if (busy) requestAnimationFrame(loop); else running = false;
   }
   const peeks = () => innerWidth >= 1420;
