@@ -177,7 +177,7 @@ html:not(.js) :is(.sheet,.race,.copy-email button,.shot img[src^='data:']){displ
  .result-grid,.tools,.education,.method{grid-template-columns:1fr}.method li::before{display:none}.method li{padding-block-start:18px}
  .demo{margin-inline:-20px;border-radius:0}.case-study .slot{float:none;width:70%;margin:0 0 20px}.footer{padding-block-end:96px}
  .sheet canvas{width:calc(100% - 28px)}
- #arm-toggle{position:absolute}.inline-brand svg{width:81px;height:38px}.nav-actions .compact{display:none}.navigation .menu-email{display:inline-flex}
+ .inline-brand svg{width:81px;height:38px}.nav-actions .compact{display:none}.navigation .menu-email{display:inline-flex}
 }
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,*::before,*::after,::details-content{animation-duration:.01ms!important;transition-duration:.01ms!important}.racing .bar{animation-duration:var(--seconds)!important}}
 @media print{.arm-layer,#intro,#arm-toggle,.sheet,.race,.topbar,.stage-column{display:none!important}}

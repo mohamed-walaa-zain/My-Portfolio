@@ -1,6 +1,7 @@
 // The opening: the pen joins eleven dots into the logo, the line is pulled tight across the screen, and the page opens along it.
 // Built into the home pages as an inline script, so it starts with the first paint and waits for nothing but the pen (briefly).
-// It plays whenever someone arrives or reloads, but not while they move around inside the site. Any key, click, touch or scroll skips it.
+// It plays whenever someone arrives or reloads, even at an address that ends in a section such as #projects,
+// but not while they move around inside the site. Any key, click, touch or scroll skips it.
 import { kind, line, nib, stroke } from './logo.js';
 
 const html = document.documentElement;
@@ -10,13 +11,14 @@ const how = performance.getEntriesByType('navigation')[0]?.type;
 // The site's root address only forwards here, so coming from it counts as arriving
 const root = new URL('..', location.href).href, from = document.referrer.split('?')[0];
 const inside = from.startsWith(root) && from !== root;
-if (!location.hash && how !== 'back_forward' && (!inside || how === 'reload')) {
+if (how !== 'back_forward' && (!inside || how === 'reload')) {
   // The opening covers the page, so if it breaks it must get out of the way
   try { play(); } catch (error) { console.warn(error); document.getElementById('intro')?.remove(); html.classList.remove('intro'); window.intro = null; }
 }
 
 function play() {
-  const WRITE = 1.35, HOLD = .4, PULL = .5, PATIENCE = 1.1;
+  // The logo waits for the pen: briefly if the pen is not coming, longer if it is still loading on a slow first visit
+  const WRITE = 1.35, HOLD = .4, PULL = .5, PATIENCE = 1.1, LOADING = 3;
   const cover = document.createElement('div'), canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
   cover.id = 'intro';
   cover.setAttribute('aria-hidden', 'true');
@@ -31,7 +33,10 @@ function play() {
   let run = 0;
   const times = lengths.map(l => [run / total, (run += l) / total]);
   // `at` is where the pen should be; `go` is set by the arm once its pen is on the first dot
-  const intro = window.intro = { at: null, go: false, done: null };
+  // `coming` is false once the arm is known to be missing: parked by the visitor, no WebGL, or failed to load
+  let parked = false;
+  try { parked = localStorage.getItem('mwz-arm') === 'off'; } catch { /* Storage may be unavailable. */ }
+  const intro = window.intro = { at: null, go: false, done: null, coming: !calm && !parked };
   let start = 0, wrote = 0, over = false;
 
   function frame(now) {
@@ -46,7 +51,7 @@ function play() {
       canvas.style.opacity = clamp(s / .3); cover.style.opacity = clamp((1.7 - s) / .3);
       wrote = now - WRITE * 1000;
     }
-    if (!wrote && (intro.go || now - start > PATIENCE * 1000)) wrote = now;
+    if (!wrote && (intro.go || now - start > (intro.coming ? LOADING : PATIENCE) * 1000)) wrote = now;
     const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
