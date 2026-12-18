@@ -10,7 +10,10 @@ const how = performance.getEntriesByType('navigation')[0]?.type;
 // The site's root address only forwards here, so coming from it counts as arriving
 const root = new URL('..', location.href).href, from = document.referrer.split('?')[0];
 const inside = from.startsWith(root) && from !== root;
-if (!location.hash && how !== 'back_forward' && (!inside || how === 'reload')) play();
+if (!location.hash && how !== 'back_forward' && (!inside || how === 'reload')) {
+  // The opening covers the page, so if it breaks it must get out of the way
+  try { play(); } catch (error) { console.warn(error); document.getElementById('intro')?.remove(); html.classList.remove('intro'); window.intro = null; }
+}
 
 function play() {
   const WRITE = 1.35, HOLD = .4, PULL = .5, PATIENCE = 1.1;
@@ -32,6 +35,9 @@ function play() {
   let start = 0, wrote = 0, over = false;
 
   function frame(now) {
+    try { paint(now); } catch (error) { console.warn(error); open(); }
+  }
+  function paint(now) {
     if (over) return;
     start ||= now;
     if (calm) { // nothing moves: the finished logo fades in, stays a moment and fades out

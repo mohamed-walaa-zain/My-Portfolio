@@ -80,7 +80,9 @@ void main() {
     vec3 glow = vec3(1., .57, .24) * (.36 / (1. + d * d / 2600.) + .1 * exp(-d * d / 90000.)) * smoothstep(620., 60., d);
     glow += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255. * step(.002, glow.r);
     a *= .85 * smoothstep(0., 240., d);
-    gl_FragColor = vec4(max(glow, 0.) * (1. - a), max(a, glow.r * .95));
+    // Premultiplied: no channel may be brighter than alpha, or WebKit (every iPhone browser) garbles the page underneath
+    vec3 c = max(glow, 0.) * (1. - a);
+    gl_FragColor = vec4(c, max(a, max(c.r, max(c.g, c.b))));
     return;
   }
   gl_FragColor = vec4(vec3(.02, .17, .21) * a, a);
