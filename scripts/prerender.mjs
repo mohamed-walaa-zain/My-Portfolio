@@ -10,6 +10,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const origin = config.siteUrl;
 const languageLinks = `<link rel="alternate" hreflang="en" href="${origin}/en/"/><link rel="alternate" hreflang="ar" href="${origin}/ar/"/><link rel="alternate" hreflang="x-default" href="${origin}/en/"/>`;
 const opening = /<script id="intro-code">[\s\S]*?<\/script>/;
+const assets = await fs.readdir('dist/assets');
+const early = lang => ['stage', lang, 'signature-' + lang].map(name => {
+  const found = assets.filter(file => new RegExp(`^${name}-[\\w-]{8}\\.js$`).test(file));
+  if (found.length !== 1) throw new Error(`Expected one ${name} chunk, found ${found.length}`);
+  return found[0];
+});
 async function writePage(file, lang, page = 'home', noindex = false) {
   const t = lang === 'ar' ? ar : en;
   const project = getProjects(en).find(p => p.id === page);
@@ -27,8 +33,9 @@ async function writePage(file, lang, page = 'home', noindex = false) {
     .replace('<div id="root"></div>', `<div id="root" data-lang="${lang}" data-page="${page}">${markup}</div>`)
     .replace(/<link rel="preload" href="([^"]*)latin([^"]*)"[^>]*>/, (tag, a, b) => lang === 'ar' ? tag + tag.replace(a + 'latin' + b, a + 'arabic' + b) : tag)
     .replace('</head>', newTags + '</head>');
-  // Only the home pages have an opening
+  // Only the home pages have an opening. Their arm and words start downloading with the page, so the pen can reach the logo in time
   if (page !== 'home') html = html.replace(opening, '');
+  else html = html.replace('</head>', early(lang).map(file => `<link rel="modulepreload" crossorigin href="/My-Portfolio/assets/${file}"/>`).join('') + '</head>');
   const target = path.join('dist', file);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, html);

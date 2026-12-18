@@ -20,6 +20,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // If the arm fails at any point, show everything it was holding back for the pen
 const plain = error => {
   console.warn(error);
+  if (window.intro) window.intro.coming = false;
   document.documentElement.classList.remove('inking', 'living');
   document.querySelector('.tallies')?.classList.remove('waiting');
   document.querySelectorAll('.arm-layer, canvas.line').forEach(el => el.remove());

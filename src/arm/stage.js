@@ -54,6 +54,7 @@ export function start({ calm, plain }) {
 
   // The opening (src/intro.js) says where the pen should be, and starts writing once it has arrived
   const opening = window.intro;
+  if (opening && !arm) opening.coming = false; // the logo need not wait for a pen that will not come
   if (opening) {
     const job = { step() { if (held === job && lock === 1) opening.go = true; return window.intro === opening; }, where: () => opening.at };
     jobs.push(job);
