@@ -26,6 +26,6 @@ export default function Contact({ t }) {
       </div>
       <p className="copy-email"><bdi ref={address}>{config.email}</bdi> <button className="text-button" type="button" onClick={copy}>{copied ? c.copied : c.copy}</button><span className="sr-only" role="status">{copied ? c.copied : ''}</span></p>
     </section>
-    <footer className="wrap footer"><p>{c.name}, {t.footer}</p><div className="footer-links">{config.portfolioFile && <a href={config.portfolioFile} download>{t.portfolio}</a>}<a href="#top">{t.back}</a></div></footer>
+    <footer className="wrap footer"><p>{c.name}, {t.footer}</p><div className="footer-links">{config.portfolioFile && <a href={config.portfolioFile} download>{t.portfolio}</a>}</div></footer>
   </>;
 }

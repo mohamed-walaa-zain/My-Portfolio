@@ -50,13 +50,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .tally i:hover{background:var(--sheen);transform:translateY(-4px) rotate(-5deg);transition-duration:0s}
 }
 .text-button,.text-link,.menu-button,.language,.theme{transition:transform .16s var(--out)}
-:is(.button,.text-button,.text-link,.menu-button,.language,.theme,#arm-toggle):active{transform:scale(.97);transition-duration:.1s}
+:is(.button,.text-button,.text-link,.menu-button,.language,.theme,#arm-toggle,.to-top):active{transform:scale(.97);transition-duration:.1s}
 .button:disabled{opacity:.42;cursor:default;background:none;color:var(--ink);transform:none}
 .compact{padding-inline:18px}
 
 /* The arm works above the page and never blocks it */
 .arm-layer{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;max-width:none;pointer-events:none;z-index:30}
-#arm-toggle{position:fixed;inset-block-end:max(14px,env(safe-area-inset-bottom));inset-inline-end:16px;z-index:31;padding:8px 16px;border-radius:99px;background:color-mix(in srgb,var(--paper) 88%,transparent);font-size:14px;transition:transform .16s var(--out)}
+.to-top{position:fixed;inset-block-end:max(14px,env(safe-area-inset-bottom));inset-inline-start:16px;z-index:31;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--b0);border-radius:50%;color:var(--ink);background:color-mix(in srgb,var(--paper) 88%,transparent);box-shadow:0 4px 14px rgb(0 0 0/.22);transition:opacity .2s,visibility .2s,transform .16s var(--out)}
+html.js .to-top:not(.shown){opacity:0;visibility:hidden}
+#arm-toggle{position:fixed;inset-block-end:max(14px,env(safe-area-inset-bottom));inset-inline-end:16px;z-index:31;padding:7px 15px;border:1px solid var(--b0);border-radius:99px;background:color-mix(in srgb,var(--paper) 88%,transparent);box-shadow:0 4px 14px rgb(0 0 0/.22);font-size:14px;transition:transform .16s var(--out)}
 .dab{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;pointer-events:none;z-index:29;background:radial-gradient(circle,var(--ink) 0 22%,transparent 24% 54%,var(--sheen) 57% 62%,transparent 65%);animation:dab .8s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes dab{from{transform:scale(.2)}35%{opacity:1}to{transform:scale(1.6);opacity:0}}
 
@@ -180,4 +182,4 @@ html:not(.js) :is(.sheet,.race,.copy-email button,.shot img[src^='data:']){displ
  .inline-brand svg{width:81px;height:38px}.nav-actions .compact{display:none}.navigation .menu-email{display:inline-flex}
 }
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,*::before,*::after,::details-content{animation-duration:.01ms!important;transition-duration:.01ms!important}.racing .bar{animation-duration:var(--seconds)!important}}
-@media print{.arm-layer,#intro,#arm-toggle,.sheet,.race,.topbar,.stage-column{display:none!important}}
+@media print{.arm-layer,#intro,#arm-toggle,.to-top,.sheet,.race,.topbar,.stage-column{display:none!important}}
