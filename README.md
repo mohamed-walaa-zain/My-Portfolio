@@ -6,20 +6,21 @@ My English and Arabic portfolio as a backend and web developer, with case studie
 
 ## What's inside
 
-- **Projects:** PharmaFlow, MASR Security, MVP Bank and Order App, each with a short case study
+- **Projects:** MASR Security, Saboteur, PharmaFlow, MVP Bank and Order App, each with a short case study
 - **Live demos:** every demo opens without an account and uses fictional data
 - **English and Arabic** versions, with a right-to-left layout for Arabic
 - **Downloads:** CV and portfolio PDF
 
 ## Where the numbers come from
 
-The 873 tests ran on 16 December 2026 (PharmaFlow) and 17 December 2026 (the other three) from the public code of each project. Each repository also runs its own on every change:
+The 939 tests ran on 16 December 2026 (PharmaFlow), 17 December 2026 (MASR Security, MVP Bank and Order App) and 20 December 2026 (Saboteur) from the public code of each project. Each repository also runs its own on every change:
 
 | Project | Server tests | Browser or frontend tests | Total |
 |---|---|---|---|
 | MASR Security | 517 (4 more skipped: they need a separate PostgreSQL database) | 15 | 532 |
 | MVP Bank | 161, on MySQL and on PostgreSQL | 49 | 210 |
 | Order App | 69 | 2 | 71 |
+| Saboteur | 64 | 2 | 66 |
 | PharmaFlow | 48 | 12 | 60 |
 
 After running a suite again, update the counts and the date in `src/en.json` and `src/ar.json`. `tests/numbers.test.js` fails if the headline, the tallies and the project cards stop agreeing. "Latest updates" on the page is the `work.log` list in the same two files.

@@ -1,4 +1,4 @@
-// Five drawings, one unbroken line each. Same number of points, so one can become another.
+// Six drawings, one unbroken line each. Same number of points, so one can become another.
 export const POINTS = 3600;
 const { PI, sin, cos, sqrt, hypot, abs, max, min } = Math;
 const TAU = PI * 2;
@@ -105,6 +105,35 @@ function bat() {
   return p.path;
 }
 
+// Saboteur: a woven cloth with a hole torn in it, and one thread pulled loose.
+function cloth() {
+  const p = pen();
+  const threads = 22, half = .68, tilt = -.13, gap = 2 * half / (threads - 1);
+  // The middle of the tear sits between threads, so none of them crosses it
+  const cx = gap * 3, cy = -gap * 2;
+  const place = (x, y) => {
+    // Threads near the tear are pushed aside, so the line runs around its rim instead of across it
+    const dx = x - cx, dy = y - cy, r = hypot(dx, dy) || 1e-6, a = Math.atan2(dy, dx);
+    const hole = .27 + .045 * sin(a * 3 + 1) + .03 * sin(a * 5), pushed = r + hole * Math.exp(-r / hole * .95);
+    const u = cx + dx / r * pushed, v = cy + dy / r * pushed;
+    return [u * cos(tilt) - v * sin(tilt), u * sin(tilt) + v * cos(tilt)];
+  };
+  const weave = across => {
+    for (let i = 0; i < threads; i++) {
+      const at = mix(-half, half, i / (threads - 1)), way = (i % 2 === 0) === across ? 1 : -1; // the second pass starts where the first one ends
+      p.sweep(400, t => {
+        const along = way * mix(-half, half, t);
+        const over = at + .009 * way * sin((along + half) / (2 * half) * PI * (threads - 1));
+        return across ? place(along, over) : place(over, along);
+      });
+    }
+  };
+  weave(true); weave(false);
+  const [x, y] = p.path.at(-1);
+  p.sweep(400, t => [x - .68 * t, y + .17 * sin(t * 2.2) + .05 * sin(t * 11) * t]);
+  return p.path;
+}
+
 // Equal steps along the line, so the pen moves at one steady speed.
 export function even(path, count = POINTS) {
   const run = [0];
@@ -121,7 +150,7 @@ export function even(path, count = POINTS) {
   return out;
 }
 
-const makers = { masr: lens, pharmaflow: capsule, bank: rosette, order: bowl, batman: bat };
+const makers = { masr: lens, pharmaflow: capsule, bank: rosette, order: bowl, saboteur: cloth, batman: bat };
 const made = {};
 export const figure = id => made[id] ||= even(makers[id]());
 export const figureIds = Object.keys(makers);
