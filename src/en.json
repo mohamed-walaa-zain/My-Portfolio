@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mohamed Walaa Zain — Software Engineer",
-    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 873 automated tests, in English and Arabic."
+    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 939 automated tests, in English and Arabic."
   },
   "skip": "Skip to content",
   "menu": "Menu",
@@ -27,9 +27,9 @@
     "availability": "Available for jobs and freelance work",
     "proof": [
       {
-        "value": "873",
+        "value": "939",
         "text": "automated tests passing",
-        "note": "4 projects, run 16–17 Dec 2026",
+        "note": "5 projects, run 16–20 Dec 2026",
         "href": "#results"
       },
       {
@@ -39,7 +39,7 @@
         "href": "#speed"
       },
       {
-        "value": "4",
+        "value": "5",
         "text": "live apps you can open now",
         "note": "No account needed",
         "href": "#projects"
@@ -51,8 +51,8 @@
     ]
   },
   "projects": {
-    "title": "Four systems you can open right now.",
-    "intro": "One store built for a client and three systems of my own. Every one is live, and all the code is public.",
+    "title": "Five systems you can open right now.",
+    "intro": "One store built for a client and four systems of my own. Every one is live, and all the code is public.",
     "details": "The problem, and what I did",
     "live": "Visit storefront",
     "demo": "Try the live demo",
@@ -274,6 +274,77 @@
         "story": [
           "The store needed one catalog in two languages, kept in step with a spreadsheet, with prices that change in bulk.",
           "I built the storefront, the checkout and the admin panel on my own, from the manager’s requirements. Price changes get a preview and an undo. Totals are worked out on the server, never in the browser."
+        ]
+      },
+      {
+        "id": "saboteur",
+        "name": "Saboteur",
+        "kind": "Testing for AI agents",
+        "description": "Breaks an AI agent’s tools on purpose, to find the small failure that makes it pay a customer twice.",
+        "tags": [
+          "Python",
+          "FastAPI",
+          "MCP",
+          "WebGL"
+        ],
+        "imageLabel": "Saboteur test bench screenshot",
+        "alt": "Saboteur test bench: an agent’s run shown as woven cloth. The refund whose answer was lost is in yellow, and a hole marks the second refund. The agent believes it refunded $50.00, but the customer received $100.00.",
+        "detail": "An agent refunds $50 and the reply gets lost, so it sends the refund again. Saboteur replays failures like this one, tries every useful combination of up to three, and reduces a messy failure to its smallest cause.",
+        "facts": [
+          "I ran real Claude models through it on a fake refund desk. With one lost reply, Haiku 4.5 paid twice in 10 of 10 runs. Haiku 5.5 did not, until a second fault was added and the refund tool had no duplicate protection.",
+          "The agent on the site is a small fixed program, not an AI model, so every run can be repeated exactly."
+        ],
+        "caseStudy": {
+          "role": "I built the simulator, the failure search, the proxy for real agents, the API, the website and the deployment.",
+          "changes": [
+            "Wrote a simulator with its own clock, so the same link always replays the same run.",
+            "Searched every useful combination of up to three faults, about 1,900 runs, in under a second.",
+            "Reduced a long random failure to the smallest one that still does harm.",
+            "Built a proxy that breaks the tools of a real agent without changing the agent or the tools.",
+            "Drew each run as woven cloth in WebGL 2, with no 3D library."
+          ],
+          "results": [
+            "66 automated tests passed on 20 December 2026: 64 for the Python engine and 2 for the website. They run automatically on every change.",
+            "The unprotected demo agent survives 132 of 1,392 sabotaged runs. With all five patches it survives 1,929 of 1,929.",
+            "Haiku 4.5 paid twice in 10 of 10 runs when one reply was lost, and in 0 of 10 once the tool’s description explained retries.",
+            "Haiku 5.5 paid twice in 10 of 10 runs when a reply was lost, the refund list was out of date and the tool had no idempotency key. The simulator had pointed to that failure first."
+          ],
+          "decisions": [
+            {
+              "title": "Make every run repeatable",
+              "choice": "Nothing reads the real clock or uses uncontrolled randomness. The link holds the whole test.",
+              "tradeoff": "The demo agent has to be a fixed program. In return there is no database, and every answer can be cached."
+            },
+            {
+              "title": "Test real agents from the outside",
+              "choice": "A proxy sits between the agent and its tools and breaks the messages on the way.",
+              "tradeoff": "It works only with tools that speak MCP over standard input and output. Nobody has to change their code to use it."
+            },
+            {
+              "title": "Check for harm, not for errors",
+              "choice": "Four rules are checked after every call, such as “never pay more than is owed”.",
+              "tradeoff": "The rules are written by hand for each kind of work. They catch an agent that reports success after doing damage."
+            }
+          ],
+          "limitations": [
+            "The full score covers this demo agent, seven kinds of fault and up to three at a time. It is not a proof of safety.",
+            "The trials with real models are one task and ten runs each. They show the failure is real; they do not rank the models.",
+            "The proxy runs on macOS and Linux, not on Windows or with tools served over HTTP."
+          ]
+        },
+        "stats": [
+          [
+            "66",
+            "tests, run on every change"
+          ],
+          [
+            "7",
+            "ways to break a tool"
+          ]
+        ],
+        "story": [
+          "An AI agent sends a refund. The money moves, but the reply is lost, so the agent assumes it failed and sends it again.",
+          "Saboteur causes that failure on purpose and checks what the agent really did, not what it says it did. The same failure then made real Claude models pay twice."
         ]
       },
       {
@@ -658,8 +729,8 @@
     "receipt": "Receipt"
   },
   "results": {
-    "title": "873 tests. One mark for each.",
-    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran on 16 and 17 December 2026, from the public code, and GitHub runs them again on every change.",
+    "title": "939 tests. One mark for each.",
+    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran between 16 and 20 December 2026, from the public code, and GitHub runs them again on every change.",
     "home": "Homepage",
     "shop": "Shop",
     "before": "Before",
@@ -688,6 +759,12 @@
         "count": 71,
         "text": "Who owns each record, and which step an order can take next.",
         "href": "https://github.com/mohamed-walaa-zain/Order-App/tree/main/tests"
+      },
+      {
+        "name": "Saboteur",
+        "count": 66,
+        "text": "Lost replies, repeated requests, and always the same run from the same link.",
+        "href": "https://github.com/mohamed-walaa-zain/saboteur/tree/main/tests"
       },
       {
         "name": "PharmaFlow",
@@ -761,7 +838,7 @@
       },
       {
         "question": "Do you test your code?",
-        "answer": "Yes. 873 automated tests across the four main projects, run on 16 and 17 December 2026, and again on every change. You can read them on GitHub."
+        "answer": "Yes. 939 automated tests across the five main projects, run between 16 and 20 December 2026, and again on every change. You can read them on GitHub."
       },
       {
         "question": "Can you work with an Arabic and English site?",
@@ -851,6 +928,12 @@
     "logTitle": "Latest updates",
     "logLink": "See the change",
     "log": [
+      {
+        "date": "2026-12-20",
+        "name": "Saboteur",
+        "text": "New project: it breaks an AI agent’s tools to see whether it does harm.",
+        "href": "https://github.com/mohamed-walaa-zain/saboteur/commits/main"
+      },
       {
         "date": "2026-12-17",
         "name": "MVP Bank",
