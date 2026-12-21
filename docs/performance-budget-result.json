@@ -15,41 +15,41 @@
     {
       "lang": "en",
       "width": 375,
-      "initialJavaScriptGzip": 77655,
+      "initialJavaScriptGzip": 77706,
       "deferredJavaScriptGzip": 32443,
       "cssGzip": 6188,
       "selectedImageBytes": 11842,
-      "estimatedInitialTransferBytes": 170509,
+      "estimatedInitialTransferBytes": 170560,
       "failures": []
     },
     {
       "lang": "en",
       "width": 1440,
-      "initialJavaScriptGzip": 77655,
+      "initialJavaScriptGzip": 77706,
       "deferredJavaScriptGzip": 32443,
       "cssGzip": 6188,
       "selectedImageBytes": 31966,
-      "estimatedInitialTransferBytes": 190633,
+      "estimatedInitialTransferBytes": 190684,
       "failures": []
     },
     {
       "lang": "ar",
       "width": 375,
-      "initialJavaScriptGzip": 77655,
+      "initialJavaScriptGzip": 77706,
       "deferredJavaScriptGzip": 22206,
       "cssGzip": 6188,
       "selectedImageBytes": 11842,
-      "estimatedInitialTransferBytes": 174806,
+      "estimatedInitialTransferBytes": 174856,
       "failures": []
     },
     {
       "lang": "ar",
       "width": 1440,
-      "initialJavaScriptGzip": 77655,
+      "initialJavaScriptGzip": 77706,
       "deferredJavaScriptGzip": 22206,
       "cssGzip": 6188,
       "selectedImageBytes": 31966,
-      "estimatedInitialTransferBytes": 194930,
+      "estimatedInitialTransferBytes": 194980,
       "failures": []
     }
   ]
