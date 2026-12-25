@@ -1,4 +1,4 @@
-// Six drawings, one unbroken line each. Same number of points, so one can become another.
+// Seven drawings, one unbroken line each. Same number of points, so one can become another.
 export const POINTS = 3600;
 const { PI, sin, cos, sqrt, hypot, abs, max, min } = Math;
 const TAU = PI * 2;
@@ -134,6 +134,36 @@ function cloth() {
   return p.path;
 }
 
+// Kashf: a doctor's stethoscope. The tube is a coil, and the line comes back up it to reach the second ear.
+function stethoscope() {
+  const p = pen();
+  // A smooth curve through the given points, and the direction it is heading in
+  const curve = points => t => {
+    const n = points.length - 1, f = min(n - 1e-9, t * n), i = Math.floor(f), u = f - i;
+    const [a, b, c, d] = [-1, 0, 1, 2].map(k => points[max(0, min(n, i + k))]);
+    return [0, 1].map(q => .5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u * u + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u ** 3));
+  };
+  const coil = (points, turns, width) => {
+    const at = curve(points);
+    p.sweep(turns * 26, t => {
+      const [x, y] = at(t), [u, v] = at(min(1, t + .004)), [q, r] = at(max(0, t - .004)), l = hypot(u - q, v - r) || 1;
+      const a = t * turns * TAU, side = width * sin(a), along = width * .6 * (1 - cos(a));
+      return [x - (v - r) / l * side + (u - q) / l * along, y + (u - q) / l * side + (v - r) / l * along];
+    });
+  };
+  const ear = [[-.27, -.93], [-.42, -.8], [-.5, -.5], [-.36, -.14], [0, .06]];
+  const tube = [[0, .06], [-.03, .3], [-.16, .56], [-.1, .84], [.18, .88], [.3, .62], [.42, .4]];
+  const [cx, cy, R] = [.56, .2, .3];
+  coil(ear, 34, .042);
+  coil(tube, 46, .055);
+  p.sweep(1500, t => { const a = 2.2 + t * TAU * 6; const r = R * (.88 + .12 * sin(a * (15 + 1 / 6))); return [cx + r * cos(a), cy + r * sin(a)]; });
+  p.sweep(900, t => { const a = 2.2 + t * TAU * 9; const r = R * mix(.7, .06, t); return [cx + r * cos(a), cy + r * sin(a)]; });
+  p.sweep(300, t => { const a = 2.2 + t * TAU; const r = R * mix(.06, 1, t); return [cx + r * cos(a), cy + r * sin(a)]; });
+  coil([...tube].reverse(), 46, .055);
+  coil([...ear].reverse().map(([x, y]) => [-x, y]), 34, .042);
+  return p.path;
+}
+
 // Equal steps along the line, so the pen moves at one steady speed.
 export function even(path, count = POINTS) {
   const run = [0];
@@ -150,7 +180,7 @@ export function even(path, count = POINTS) {
   return out;
 }
 
-const makers = { masr: lens, pharmaflow: capsule, bank: rosette, order: bowl, saboteur: cloth, batman: bat };
+const makers = { masr: lens, pharmaflow: capsule, bank: rosette, order: bowl, saboteur: cloth, kashf: stethoscope, batman: bat };
 const made = {};
 export const figure = id => made[id] ||= even(makers[id]());
 export const figureIds = Object.keys(makers);
