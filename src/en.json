@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mohamed Walaa Zain — Software Engineer",
-    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 939 automated tests, in English and Arabic."
+    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 976 automated tests, in English and Arabic."
   },
   "skip": "Skip to content",
   "menu": "Menu",
@@ -27,9 +27,9 @@
     "availability": "Available for jobs and freelance work",
     "proof": [
       {
-        "value": "939",
+        "value": "976",
         "text": "automated tests passing",
-        "note": "5 projects, run 16–20 Dec 2026",
+        "note": "6 projects, run 16–25 Dec 2026",
         "href": "#results"
       },
       {
@@ -39,7 +39,7 @@
         "href": "#speed"
       },
       {
-        "value": "5",
+        "value": "6",
         "text": "live apps you can open now",
         "note": "No account needed",
         "href": "#projects"
@@ -51,8 +51,8 @@
     ]
   },
   "projects": {
-    "title": "Five systems you can open right now.",
-    "intro": "One store built for a client and four systems of my own. Every one is live, and all the code is public.",
+    "title": "Six systems you can open right now.",
+    "intro": "One store built for a client and five systems of my own. Every one is live, and all the code is public.",
     "details": "The problem, and what I did",
     "live": "Visit storefront",
     "demo": "Try the live demo",
@@ -304,7 +304,7 @@
             "Drew each run as woven cloth in WebGL 2, with no 3D library."
           ],
           "results": [
-            "66 automated tests passed on 20 December 2026: 64 for the Python engine and 2 for the website. They run automatically on every change.",
+            "72 automated tests passed on 25 December 2026: 70 for the Python engine and 2 for the website. They run automatically on every change.",
             "The unprotected demo agent survives 132 of 1,392 sabotaged runs. With all five patches it survives 1,929 of 1,929.",
             "Haiku 4.5 paid twice in 10 of 10 runs when one reply was lost, and in 0 of 10 once the tool’s description explained retries.",
             "Haiku 5.5 paid twice in 10 of 10 runs when a reply was lost, the refund list was out of date and the tool had no idempotency key. The simulator had pointed to that failure first."
@@ -334,7 +334,7 @@
         },
         "stats": [
           [
-            "66",
+            "72",
             "tests, run on every change"
           ],
           [
@@ -345,6 +345,75 @@
         "story": [
           "An AI agent sends a refund. The money moves, but the reply is lost, so the agent assumes it failed and sends it again.",
           "Saboteur causes that failure on purpose and checks what the agent really did, not what it says it did. The same failure then made real Claude models pay twice."
+        ]
+      },
+      {
+        "id": "kashf",
+        "name": "Kashf",
+        "kind": "Clinic booking and records",
+        "description": "A doctor’s clinic as a phone app: booking, the live queue, visits and prescriptions, in Arabic and English.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "PostgreSQL"
+        ],
+        "imageLabel": "Kashf doctor’s day screenshot",
+        "alt": "The doctor’s day in Kashf, with made-up patients: a blue enamel sign shows number 7, Mona Abdel Hamid, in the room. Two patients are waiting and five are on their way.",
+        "detail": "Patients book in three steps without an account, then watch the real queue on their phone. The doctor sees allergies before anything else, and reception never sees a diagnosis.",
+        "facts": [
+          "Every visitor gets a private, made-up clinic for a day, and can switch between patient, reception and doctor.",
+          "A personal project. No real clinic uses it yet."
+        ],
+        "caseStudy": {
+          "role": "I built the app, the database rules, the tests and the deployment.",
+          "changes": [
+            "Let patients book, follow the queue, cancel and open their prescription from one private link, with no password.",
+            "Gave reception one screen to mark arrivals, call the next patient, put urgent cases first and take payment.",
+            "Built the visit page for the doctor: allergies at the top, drafts that save themselves, and a prescription that prints.",
+            "Encrypted medical text before it is stored, and tied each record to its patient or visit.",
+            "Added optional two-step sign-in for staff and an activity log the app cannot change or delete."
+          ],
+          "results": [
+            "31 automated tests passed on 25 December 2026, against a real PostgreSQL database. They run automatically on every change.",
+            "When twenty people book the same time at once, one of them gets it.",
+            "Arabic (right-to-left) by default, with English one click away, in light and dark."
+          ],
+          "decisions": [
+            {
+              "title": "Let the database decide who sees what",
+              "choice": "The app signs in as a restricted role, and row-level security limits every query to one clinic and one job.",
+              "tradeoff": "Every query has to say who is asking. In return, a bug in a page cannot show reception a diagnosis."
+            },
+            {
+              "title": "No account for patients",
+              "choice": "A booking gives the patient one private link, and the database keeps only a hash of it.",
+              "tradeoff": "Anyone who has the link can see the booking, so the prescription also asks for the phone number used to book."
+            },
+            {
+              "title": "Encrypt the medical text itself",
+              "choice": "Visits and history are encrypted by the app, so a copy of the database is not enough to read them.",
+              "tradeoff": "The database cannot search inside them, and a clinic that loses its key loses its records."
+            }
+          ],
+          "limitations": [
+            "A working project, not a certified medical system. Storing real health data has legal duties that need advice first.",
+            "Phone numbers are not checked by SMS, so fake bookings are only slowed down by limits.",
+            "Clinic hours cannot cross midnight."
+          ]
+        },
+        "stats": [
+          [
+            "31",
+            "tests, run on every change"
+          ],
+          [
+            "3",
+            "steps to book, with no account"
+          ]
+        ],
+        "story": [
+          "A clinic’s waiting room is full of people who don’t know when their turn is.",
+          "Kashf shows each patient the real queue on their phone. The database itself decides who can read what, so reception cannot open a diagnosis even if a page has a bug."
         ]
       },
       {
@@ -729,8 +798,8 @@
     "receipt": "Receipt"
   },
   "results": {
-    "title": "939 tests. One mark for each.",
-    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran between 16 and 20 December 2026, from the public code, and GitHub runs them again on every change.",
+    "title": "976 tests. One mark for each.",
+    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran between 16 and 25 December 2026, from the public code, and GitHub runs them again on every change.",
     "home": "Homepage",
     "shop": "Shop",
     "before": "Before",
@@ -762,7 +831,7 @@
       },
       {
         "name": "Saboteur",
-        "count": 66,
+        "count": 72,
         "text": "Lost replies, repeated requests, and always the same run from the same link.",
         "href": "https://github.com/mohamed-walaa-zain/saboteur/tree/main/tests"
       },
@@ -771,6 +840,12 @@
         "count": 60,
         "text": "Expiry dates, refunds, staff roles and sign-in.",
         "href": "https://github.com/mohamed-walaa-zain/pharmaflow/tree/main/apps/api/test"
+      },
+      {
+        "name": "Kashf",
+        "count": 31,
+        "text": "Two bookings for the same time, who can open a record, and the live queue.",
+        "href": "https://github.com/mohamed-walaa-zain/kashf/tree/main/test"
       }
     ],
     "method": "MASR Security skips 4 more tests that need a special database. MVP Bank passes on both MySQL and PostgreSQL.",
@@ -838,7 +913,7 @@
       },
       {
         "question": "Do you test your code?",
-        "answer": "Yes. 939 automated tests across the five main projects, run between 16 and 20 December 2026, and again on every change. You can read them on GitHub."
+        "answer": "Yes. 976 automated tests across the six main projects, run between 16 and 25 December 2026, and again on every change. You can read them on GitHub."
       },
       {
         "question": "Can you work with an Arabic and English site?",
@@ -928,6 +1003,12 @@
     "logTitle": "Latest updates",
     "logLink": "See the change",
     "log": [
+      {
+        "date": "2026-12-25",
+        "name": "Kashf",
+        "text": "New project: a doctor’s clinic as a phone app, from booking to prescription.",
+        "href": "https://github.com/mohamed-walaa-zain/kashf/commits/main"
+      },
       {
         "date": "2026-12-20",
         "name": "Saboteur",

@@ -1,11 +1,11 @@
 {
   "downloads/cv.pdf": {
-    "sha256": "3859dc5c8c6ff63c38b34f2ac272d9bcf0f249ea7e068f612f2a51d629b2d23f",
+    "sha256": "0c96e2b652dbe6f885f486995bdc7b94ddf79b9998ab90b22f9d5a92acb8f586",
     "sourceCommit": "c461f13",
     "originalV6Sha256": "e7ea2a68b83049f8c2409007648910935c5220e2299df0fc3b8f8c1e3d7861b1",
-    "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file. On 12 December 2026 the user asked to point the CV MVP Bank link at the public demo, so it was refreshed again. On 12 December 2026 the user renamed the GitHub account to mohamed-walaa-zain and asked to update every link, so the PDF link targets were updated (visible text unchanged). On 20 December 2026 the user asked to add the Saboteur project to the CV and to publish it.",
+    "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file. On 12 December 2026 the user asked to point the CV MVP Bank link at the public demo, so it was refreshed again. On 12 December 2026 the user renamed the GitHub account to mohamed-walaa-zain and asked to update every link, so the PDF link targets were updated (visible text unchanged). On 20 December 2026 the user asked to add the Saboteur project to the CV and to publish it. On 25 December 2026 the user asked to add the Kashf project to the CV, then to add Kashf to this site, so the same file was published here.",
     "liveSha256BeforeLinkUpdate": "bff5bf3cae63712df042e0801aea852fc94d5bf98d51dd55a955dd5a39ce7256",
-    "previousLiveSha256": "ea047469785de368f36be1866f3f89273786008d65f64aeca29ac2651f943bfc"
+    "previousLiveSha256": "3859dc5c8c6ff63c38b34f2ac272d9bcf0f249ea7e068f612f2a51d629b2d23f"
   },
   "downloads/portfolio.pdf": {
     "sha256": "fb5be79fe768dfa5a994e14f8a4e3896b9b9b5435abaabe41d3a7367c20deb62",
