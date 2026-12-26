@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mohamed Walaa Zain — Software Engineer",
-    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 976 automated tests, in English and Arabic."
+    "description": "Laravel, NestJS and SQL web apps for stores, payments and orders. Live demos, public code and 980 automated tests, in English and Arabic."
   },
   "skip": "Skip to content",
   "menu": "Menu",
@@ -27,9 +27,9 @@
     "availability": "Available for jobs and freelance work",
     "proof": [
       {
-        "value": "976",
+        "value": "980",
         "text": "automated tests passing",
-        "note": "6 projects, run 16–25 Dec 2026",
+        "note": "7 projects, run 16–26 Dec 2026",
         "href": "#results"
       },
       {
@@ -39,7 +39,7 @@
         "href": "#speed"
       },
       {
-        "value": "6",
+        "value": "7",
         "text": "live apps you can open now",
         "note": "No account needed",
         "href": "#projects"
@@ -51,8 +51,8 @@
     ]
   },
   "projects": {
-    "title": "Six systems you can open right now.",
-    "intro": "One store built for a client and five systems of my own. Every one is live, and all the code is public.",
+    "title": "Seven systems you can open right now.",
+    "intro": "One store built for a client and six systems of my own. Every one is live, and all the code is public.",
     "details": "The problem, and what I did",
     "live": "Visit storefront",
     "demo": "Try the live demo",
@@ -414,6 +414,74 @@
         "story": [
           "A clinic’s waiting room is full of people who don’t know when their turn is.",
           "Kashf shows each patient the real queue on their phone. The database itself decides who can read what, so reception cannot open a diagnosis even if a page has a bug."
+        ]
+      },
+      {
+        "id": "sotouh",
+        "name": "Sotouh",
+        "kind": "QR codes as 3D cities",
+        "description": "Type a Wi-Fi password or a link and it grows into a small 3D city. Seen from above, the rooftops are a working QR code.",
+        "tags": [
+          "Next.js",
+          "TypeScript",
+          "React Three Fiber"
+        ],
+        "imageLabel": "Sotouh city screenshot",
+        "alt": "Sotouh with its example: a small city of red, blue, yellow and green houses on a white tile, with kites above it, beside the form where you type a network name and password.",
+        "detail": "A QR code on a café wall is easy to ignore. This one is a neighbourhood you can walk around, and from above a phone can scan it straight off the screen.",
+        "facts": [
+          "What you type stays in the page. The site has no database and nothing is sent.",
+          "A personal project, in Arabic and English."
+        ],
+        "caseStudy": {
+          "role": "I built the app, the 3D city, the tests and the deployment.",
+          "changes": [
+            "Turned five things into codes: Wi-Fi, a link, a WhatsApp number, a contact and a short text.",
+            "Drew every dark square as a house, all in one draw call, with shadows worked out in the shader.",
+            "Made the city change as you type, so only the houses that differ grow or sink.",
+            "Added a plain picture, an SVG for a print shop and a sign to print and hang on the wall."
+          ],
+          "results": [
+            "4 automated tests passed on 26 December 2026. They draw each kind of code and read it back with a second, independent library. They run automatically on every change.",
+            "Apple’s QR reader read the city from above on the live site.",
+            "Without WebGL the page shows the flat code instead, and with reduced motion the city keeps still."
+          ],
+          "decisions": [
+            {
+              "title": "Let the code win over the scenery",
+              "choice": "From above, the roofs go dark and the ground stays light, and the water tanks and kites get out of the way.",
+              "tradeoff": "The view from above is plainer than the city. In return, a phone can read it."
+            },
+            {
+              "title": "Keep everything in the page",
+              "choice": "The code is made in the browser, and a content security policy blocks requests to other servers.",
+              "tradeoff": "Nothing is saved, so a new visit starts from an empty form."
+            },
+            {
+              "title": "Stop at 600 bytes",
+              "choice": "Text is limited to about 300 Arabic letters.",
+              "tradeoff": "Long texts do not fit. Longer codes get squares that many phones cannot read."
+            }
+          ],
+          "limitations": [
+            "A QR code is not a secret: whoever sees the Wi-Fi code can read the password in it.",
+            "Company Wi-Fi networks with a user name are not supported.",
+            "Tested in Chrome on a computer and at phone sizes, not yet on a real phone."
+          ]
+        },
+        "stats": [
+          [
+            "4",
+            "tests, run on every change"
+          ],
+          [
+            "5",
+            "kinds of code, from Wi-Fi to contacts"
+          ]
+        ],
+        "story": [
+          "Every café has a square of black dots on the wall, and nobody looks at it twice.",
+          "Sotouh builds the same code out of houses. You can walk around the city, turn day into night, then look from above and scan it. The tests read every kind of code back, so it is not just a nice picture."
         ]
       },
       {
@@ -798,8 +866,8 @@
     "receipt": "Receipt"
   },
   "results": {
-    "title": "976 tests. One mark for each.",
-    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran between 16 and 25 December 2026, from the public code, and GitHub runs them again on every change.",
+    "title": "980 tests. One mark for each.",
+    "intro": "A test is a small program that tries to catch my code making a mistake. These all ran between 16 and 26 December 2026, from the public code, and GitHub runs them again on every change.",
     "home": "Homepage",
     "shop": "Shop",
     "before": "Before",
@@ -846,6 +914,12 @@
         "count": 31,
         "text": "Two bookings for the same time, who can open a record, and the live queue.",
         "href": "https://github.com/mohamed-walaa-zain/kashf/tree/main/test"
+      },
+      {
+        "name": "Sotouh",
+        "count": 4,
+        "text": "Each kind of code is drawn, then read back by a second library.",
+        "href": "https://github.com/mohamed-walaa-zain/sotouh/blob/main/lib/code.test.ts"
       }
     ],
     "method": "MASR Security skips 4 more tests that need a special database. MVP Bank passes on both MySQL and PostgreSQL.",
@@ -913,7 +987,7 @@
       },
       {
         "question": "Do you test your code?",
-        "answer": "Yes. 976 automated tests across the six main projects, run between 16 and 25 December 2026, and again on every change. You can read them on GitHub."
+        "answer": "Yes. 980 automated tests across the seven main projects, run between 16 and 26 December 2026, and again on every change. You can read them on GitHub."
       },
       {
         "question": "Can you work with an Arabic and English site?",
@@ -1003,6 +1077,12 @@
     "logTitle": "Latest updates",
     "logLink": "See the change",
     "log": [
+      {
+        "date": "2026-12-26",
+        "name": "Sotouh",
+        "text": "New project: a Wi-Fi password or a link becomes a 3D city you can scan.",
+        "href": "https://github.com/mohamed-walaa-zain/sotouh/commits/main"
+      },
       {
         "date": "2026-12-25",
         "name": "Kashf",

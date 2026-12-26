@@ -1,4 +1,4 @@
-// Seven drawings, one unbroken line each. Same number of points, so one can become another.
+// Eight drawings, one unbroken line each. Same number of points, so one can become another.
 export const POINTS = 3600;
 const { PI, sin, cos, sqrt, hypot, abs, max, min } = Math;
 const TAU = PI * 2;
@@ -164,6 +164,33 @@ function stethoscope() {
   return p.path;
 }
 
+// Sotouh: a QR code built out of houses, seen from a corner, with a kite tied to it.
+function rooftops() {
+  const path = [], cell = .069, tall = .85;
+  const put = (x, y, up = 0) => path.push([(x - y) * .866 * cell, ((x + y) / 2 - 8.5 - up) * cell + .17]);
+  const steps = (n, f) => { for (let i = 0; i <= n; i++) f(i / n, i); };
+  // The kite: a diamond wound outwards, then a string with loops in it
+  const [kx, ky] = [.5, -.7];
+  steps(44, (t, i) => { const r = .19 * t; path.push([kx + r * [0, .72, 0, -.72][i % 4], ky + r * [-1, 0, 1.25, 0][i % 4]]); });
+  steps(260, t => { const a = t * TAU * 9, r = .035 * sin(t * PI); path.push([mix(kx, .02, t) + r * sin(a) + .1 * sin(t * PI), mix(ky + .2, -.42, t) + r * (1 - cos(a))]); });
+  // Two walls hatched up and down, then the roof, wound inwards. A ring stops after one square and leaves a courtyard.
+  const house = (x, y, w, ring) => {
+    const n = Math.round(w * 3.4);
+    steps(n, (t, i) => { put(x + w * t, y + w, i % 2 ? 0 : tall); put(x + w * t, y + w, i % 2 ? tall : 0); });
+    steps(n, (t, i) => { put(x + w, y + w * (1 - t), i % 2 ? 0 : tall); put(x + w, y + w * (1 - t), i % 2 ? tall : 0); });
+    const side = (s, t, d) => [[w - d - (w - 2 * d) * t, d], [d, d + (w - 2 * d) * t], [d + (w - 2 * d) * t, w - d], [w - d, w - d - (w - 2 * d) * t]][s];
+    for (let d = 0; d < (ring ? 1.1 : w / 2); d += .33) for (let s = 0; s < 4; s++) steps(1, t => { const [a, b] = side(s, t, d); put(x + a, y + b, tall); });
+  };
+  const eye = (x, y) => { house(x, y, 7, true); house(x + 2, y + 2, 3); };
+  eye(0, 0);
+  for (const y of [0, 2.5, 5]) house(8, y, 1.4);
+  eye(10, 0);
+  for (const [x, y, w] of [[15, 8, 1.4], [12.5, 8, 1.4], [10, 8, 1.4], [8, 8, 1], [5, 8, 1.4], [2.5, 8, 1.4], [0, 8, 1.4]]) house(x, y, w);
+  eye(0, 10);
+  for (const [x, y, w] of [[8, 10.4, 1.2], [8, 13, 1.2], [8, 15.6, 1.2], [10.6, 14.6, 2.4], [10.6, 10.6, 2.6], [14.4, 10.6, 1.4], [14.4, 13.4, 2.4]]) house(x, y, w);
+  return path;
+}
+
 // Equal steps along the line, so the pen moves at one steady speed.
 export function even(path, count = POINTS) {
   const run = [0];
@@ -180,7 +207,7 @@ export function even(path, count = POINTS) {
   return out;
 }
 
-const makers = { masr: lens, pharmaflow: capsule, bank: rosette, order: bowl, saboteur: cloth, kashf: stethoscope, batman: bat };
+const makers = { masr: lens, pharmaflow: capsule, bank: rosette, order: bowl, saboteur: cloth, kashf: stethoscope, sotouh: rooftops, batman: bat };
 const made = {};
 export const figure = id => made[id] ||= even(makers[id]());
 export const figureIds = Object.keys(makers);
