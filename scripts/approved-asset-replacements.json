@@ -1,11 +1,11 @@
 {
   "downloads/cv.pdf": {
-    "sha256": "4fd2c8207045f9f26c21a84be613d35a0f67e38948559dfa0a7c35a2c5aaae7a",
+    "sha256": "6917572f4c8b495765e31d731a9a1418941149d41e506d2fc0345006b40bd4af",
     "sourceCommit": "c461f13",
     "originalV6Sha256": "e7ea2a68b83049f8c2409007648910935c5220e2299df0fc3b8f8c1e3d7861b1",
     "approval": "User requested replacing the portfolio CV with Software_Engineer - Mohamed Walaa CV.pdf on 3 December 2026; on 12 December 2026 the user asked to add the PharmaFlow demo link to that CV and to the portfolio, so it was refreshed with the updated file. On 12 December 2026 the user asked to point the CV MVP Bank link at the public demo, so it was refreshed again. On 12 December 2026 the user renamed the GitHub account to mohamed-walaa-zain and asked to update every link, so the PDF link targets were updated (visible text unchanged). On 20 December 2026 the user asked to add the Saboteur project to the CV and to publish it. On 25 December 2026 the user asked to add the Kashf project to the CV, then to add Kashf to this site, so the same file was published here. On 26 December 2026 the user asked to add the Sotouh project to the CV, so the same file was published here. On 27 December 2026 the user asked for this file to follow the CV on their computer after each daily project.",
     "liveSha256BeforeLinkUpdate": "bff5bf3cae63712df042e0801aea852fc94d5bf98d51dd55a955dd5a39ce7256",
-    "previousLiveSha256": "ec35ad0390b7e9a866555911b2d2f4445c10ad9c50941f03d06f253dfd3ca858"
+    "previousLiveSha256": "4fd2c8207045f9f26c21a84be613d35a0f67e38948559dfa0a7c35a2c5aaae7a"
   },
   "downloads/portfolio.pdf": {
     "sha256": "fb5be79fe768dfa5a994e14f8a4e3896b9b9b5435abaabe41d3a7367c20deb62",
